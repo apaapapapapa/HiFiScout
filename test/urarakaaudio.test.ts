@@ -396,6 +396,8 @@ test("ウララカオーディオ type lines classify only through exact seller 
     // Keyword inference would call these a turntable and nothing respectively.
     ["ヴァルテレ<br>ターンテーブルマット（中古）<br>保証：なし", "unclassified"],
     ["オーディオPC（中古）<br>正規品<br>送料無料<br>保証：3ヶ月", "unclassified"],
+    // Repeated quantity words neither classify nor make the type patterns backtrack.
+    [`${Array.from({ length: 40 }, () => "ペア").join(" ")}X`, "unclassified"],
   ] as const) {
     assert.equal(classify(line), expected, line);
   }

@@ -176,12 +176,14 @@ export const URARAKAAUDIO_PRODUCT_TYPE_MAPPING = Object.freeze({
   スピーカーセレクター: "SIG.SELECTOR",
 });
 
+// These patterns run on seller text whose whitespace is already collapsed to single spaces. Each
+// tries a bounded amount of text at every position, so no line can make them backtrack.
 /** The condition suffix the seller appends to a type line, e.g. `プリアンプ（中古）`. */
-const TYPE_CONDITION_RE = /\s*\((?:中古|新品|未使用|未使用品|未開封|未開封品|展示品|デモ機)\)$/u;
-/** Trailing quantities, e.g. `真空管 2本` or `スピーカー ペア`. */
-const TYPE_QUANTITY_RE = /(?:\s*(?:\d+\s*(?:本|個|台|枚|組|セット)|\d*\s*ペア))+$/u;
+const TYPE_CONDITION_RE = / ?\((?:中古|新品|未使用|未使用品|未開封|未開封品|展示品|デモ機)\)$/u;
+/** One trailing quantity, e.g. `真空管 2本` or `スピーカー ペア`. */
+const TYPE_QUANTITY_RE = / ?(?:\d{1,3} ?(?:本|個|台|枚|組|セット)|(?:\d{1,3} ?)?ペア)$/u;
 /** A construction qualifier before an exact type, e.g. `真空管 プリアンプ` or `USB D/Aコンバーター`. */
-const TYPE_QUALIFIER_RE = /^(?:真空管|管球式|USB|MC|MM|ステレオ|モノラル)\s*/u;
+const TYPE_QUALIFIER_RE = /^(?:真空管|管球式|USB|MC|MM|ステレオ|モノラル) ?/u;
 
 function exactTypeCategory(label: string): string | null {
   if (!label) return null;
@@ -228,7 +230,7 @@ export function extractUrarakaAudioDetailCategoryEvidence(
 
   const evidence: CategoryEvidenceInput[] = [];
   const seen = new Set<string>();
-  for (const line of listingFieldHtml(area, "product_model").split(/<br\b[^>]*>/iu)) {
+  for (const line of listingFieldHtml(area, "product_model").split(/<br\s*\/?>/iu)) {
     const value = cleanText(line);
     const categoryId = productTypeCategory(value);
     if (!categoryId || seen.has(categoryId)) continue;
