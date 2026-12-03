@@ -5121,6 +5121,26 @@
         "https://github.com/apaapapapapa/HiFiScout/actions/runs/43574197121/artifacts/14106115719",
         "https://github.com/apaapapapapa/HiFiScout/actions/runs/43574197121/artifacts/14105986021"
       ]
+    },
+    {
+      "id": "load-contracts",
+      "baseSha": "466b6f28c733e95aa64daf4a26ae3f2065e54efd",
+      "beforeDigest": "207ccfb39a2a8300b277c17a67315395bd47f46cdebd90520c1601fca3bb53f3",
+      "afterDigest": "92c4e7ccafa7462a8b74d8811437b46f7dec03fc19b0abb49c8282603eb7d17a",
+      "reason": "Reviewed the schedule-and-continuation contract change from PR #829: it registers the new ウララカオーディオ adapter source src/crawler/shops/urarakaaudio.ts and its suite test/urarakaaudio.test.ts, and extends the explanatory reason. Every registered sample, environment and absolute ceiling, including daily-schedule 391/63/1800 and maintenance-continuation, is identical, so no limit is relaxed. This record approves only the contract digest transition, not any failure waiver.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/829"
+      ]
+    },
+    {
+      "id": "daily-schedule",
+      "baseSha": "466b6f28c733e95aa64daf4a26ae3f2065e54efd",
+      "beforeDigest": "0b7c36b2ebd0882f5f820c890628aed988237f523d0653ec0628243441147960",
+      "afterDigest": "4bf6b632acf612c33825e6769e37ea5bcd5e6a07d41068441a3562cdf3fded8f",
+      "reason": "Intentional workload increase from PR #829: the new daily rotation shop ウララカオーディオ (defaultMaxPages 5) takes the free 19:40 JST slot of the shared 17:00 JST pass, adding one dispatch and five planned pages. Clean captures of base 466b6f28 (337 invocations, 47 dispatches, 1217 planned pages) and candidate 4d8e148b (337, 48, 1222) share profile 9fa8c9f7 and environment local-mock; Cron triggers and every existing shop slot are unchanged because the shop is registered last. All three measurements stay below the unchanged ceilings 391/63/1800. Planned pages are a scenario bound, not observed HTTP traffic.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/829"
+      ]
     }
   ]
 }
