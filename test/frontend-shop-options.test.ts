@@ -11,6 +11,7 @@ const GOJUON_KEYS = [
   "afroaudio",
   "e-earphone",
   "ippinkan",
+  "urarakaaudio",
   "audio-space-core",
   "audiounion",
   "osakaya",

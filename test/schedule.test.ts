@@ -116,7 +116,7 @@ test("dedicated shop crons are declared in wrangler and may be shared", () => {
 test("all non-dedicated shops have daily intervals and share an evening-only trigger", () => {
   const dailyShops = shopsInDailyRotation();
   const expectedIntervalMinutes = 24 * 60;
-  assert.equal(dailyShops.length, 16);
+  assert.equal(dailyShops.length, 17);
   assert.equal(CRAWL_ROTATION_CRON, "*/10 8-10 * * *");
   assert.ok(wranglerConfig.triggers.crons.includes(CRAWL_ROTATION_CRON));
 
@@ -145,7 +145,7 @@ test("daily rotation makes only the 17:00 JST pass, including across New Year", 
     "2026-12-31T13:00:00+09:00",
     "2026-12-31T13:40:00+09:00",
     "2026-12-31T16:59:59.999+09:00",
-    "2026-12-31T19:40:00+09:00",
+    "2026-12-31T19:50:00+09:00",
     "2026-12-31T22:50:00+09:00",
     "2026-12-31T23:00:00+09:00",
     "2027-01-01T00:00:00+09:00",
