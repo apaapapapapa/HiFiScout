@@ -96,6 +96,10 @@ const listings: readonly (readonly [
     "e-earphone",
     `<div class="grid-product" data-product-handle="778386" data-product-id="9817052676337"><a class="grid-product__meta" href="/products/778386"><div class="grid-product__vendor">SENNHEISER</div><div class="grid-product__title">【中古】MOMENTUM 4 Wireless【日本橋】</div><span class="grid-product__price--regurar">¥22,900</span></a></div>`,
   ],
+  [
+    "urarakaaudio",
+    `<ul class="row unstyled productlist_lists"><li class="col col-sm-4 col-lg-3 productlist_list"><a href="?pid=194141234"><span class="item_name show">LUXMAN AS-55</span></a><span class="item_price show">48,000円(税込)</span></li></ul>`,
+  ],
 ];
 
 test("hidden-markup regression controls cover every registered shop", () => {

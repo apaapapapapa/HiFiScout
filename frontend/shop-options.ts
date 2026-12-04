@@ -16,6 +16,7 @@ export const SHOP_FILTER_READINGS: Readonly<Record<string, string>> = Object.fre
   afroaudio: "あふろおーでぃお",
   "e-earphone": "いいいやほん",
   ippinkan: "いっぴんかん",
+  urarakaaudio: "うららかおーでぃお",
   "audio-space-core": "おーでぃおすぺーすこあ",
   audiounion: "おーでぃおゆにおん",
   osakaya: "きゃびんおおさかや",

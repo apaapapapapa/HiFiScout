@@ -65,6 +65,11 @@ import {
 } from "./home-shokai.js";
 import { E_EARPHONE_CATEGORY_MAPPING, eEarphoneAdapter } from "./e-earphone.js";
 import { SOUNDPITPLUS_CATEGORY_MAPPING, soundPitPlusAdapter } from "./soundpitplus.js";
+import {
+  URARAKAAUDIO_CATEGORY_POLICY,
+  extractUrarakaAudioDetailCategoryEvidence,
+  urarakaAudioAdapter,
+} from "./urarakaaudio.js";
 // shop-generator:imports
 
 export { getShopActivityPolicy } from "./registry.js";
@@ -366,6 +371,23 @@ export const SHOP_PLUGINS: readonly ShopPlugin[] = createShopRegistry([
       defaultMaxPages: 60,
     },
     { catalog: { categoryMapping: SOUNDPITPLUS_CATEGORY_MAPPING } },
+  ),
+  // Last in the daily rotation so existing shops keep their slots. The available products are the
+  // newest-first AUDIO listing's prefix, normally one page; detail pages only for unresolved types.
+  defineShopPlugin(
+    urarakaAudioAdapter,
+    {
+      key: "urarakaaudio",
+      name: "ウララカオーディオ",
+      baseUrl: "https://shop.urarakaaudio.com",
+      defaultIntervalMinutes: DAILY_INTERVAL_MINUTES,
+      defaultRequestDelayMs: 2000,
+      defaultMaxPages: 5,
+    },
+    {
+      catalog: { categoryPolicy: URARAKAAUDIO_CATEGORY_POLICY },
+      detailCategoryEvidence: { extract: extractUrarakaAudioDetailCategoryEvidence },
+    },
   ),
   // shop-generator:plugins
 ]);

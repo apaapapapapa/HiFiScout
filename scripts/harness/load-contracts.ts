@@ -464,6 +464,7 @@ export const LOAD_CONTRACTS: LoadContract[] = [
       "src/crawler/shops/audiounion-urls.ts",
       "src/crawler/shops/audiounion-diagnostics.ts",
       "src/crawler/shops/soundpitplus.ts",
+      "src/crawler/shops/urarakaaudio.ts",
       "src/crawler/shops/index.ts",
       "src/crawler/shops/registry.ts",
       "wrangler*.jsonc",
@@ -476,6 +477,7 @@ export const LOAD_CONTRACTS: LoadContract[] = [
       "test/audiounion-renewal.test.ts",
       "test/crawl-confirmed-empty.test.ts",
       "test/soundpitplus.test.ts",
+      "test/urarakaaudio.test.ts",
     ],
     samples: {
       "maintenance-continuation": {
@@ -488,7 +490,7 @@ export const LOAD_CONTRACTS: LoadContract[] = [
       },
     },
     reason:
-      "A complete day of configured Cron slots, per-shop page ceilings, plus six bounded recovery ticks with durable progress and no starvation. AudioUnion renewal regressions cover bounded category discovery, relay guards and explicit-empty evidence through collection receipts. SOUNDPIT+ joins the shared rotation with one evening pass of at most 60 listing/detail pages; its suite covers that page-bounded discovery. Planned pages are a scenario bound, not observed HTTP traffic.",
+      "A complete day of configured Cron slots, per-shop page ceilings, plus six bounded recovery ticks with durable progress and no starvation. AudioUnion renewal regressions cover bounded category discovery, relay guards and explicit-empty evidence through collection receipts. SOUNDPIT+ joins the shared rotation with one evening pass of at most 60 listing/detail pages; its suite covers that page-bounded discovery. ウララカオーディオ takes the next evening slot with at most 5 listing pages and at most 10 category detail pages per crawl; its suite covers sold-boundary discovery and the detail budget. Planned pages are a scenario bound, not observed HTTP traffic.",
   },
 ];
 

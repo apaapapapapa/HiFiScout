@@ -435,7 +435,8 @@ test("expiry refresh is strict at the boundary and idempotent after repair", asy
 test("catalog-product deletion cascades without recreating refresh state", () => {
   const { sqlite } = emptyPriceIndex();
   insertCatalogProduct(sqlite, 1);
-  insertAskingSample(sqlite, 1, 100000);
+  // The insert trigger admits a sample by SQLite's own clock, so a fixed date ages out of its window.
+  insertAskingSample(sqlite, 1, 100000, new Date().toISOString());
   assert.equal(
     sqlite
       .prepare("SELECT COUNT(*) AS count FROM knowledge_catalog_price_index_recent_refreshes")

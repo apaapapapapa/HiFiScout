@@ -204,7 +204,7 @@ deleted. Re-enabling requires an explicit configuration change; parked work may 
 re-delivered through the normal control path. A request already in flight in the old deployment
 cannot be recalled by this setting.
 
-Shops without `scheduleCron` join the shared 11:00/17:00 JST passes. The generator defaults their
+Shops without `scheduleCron` take one slot in the shared 17:00 JST pass. The generator defaults their
 nominal interval to 720 minutes; changing the interval alone does not change Cron frequency. See
 [Crawl orchestration](./crawl-orchestration.md#daily-shop-schedules) for selection and overnight rules.
 
@@ -397,6 +397,36 @@ becomes `rawCategory` when it is a recognized seller label. Otherwise the broad
 AMPLIFIER / PLAYER / SPEAKER / ACCESSORY bucket remains the corroborative raw category; it is
 always kept in metadata. The observed robots.txt (2026-11-08) disallows only `/wp-admin/`, and the
 site publishes no terms of use beyond its privacy policy.
+
+## ウララカオーディオ collection
+
+`urarakaaudio` (`https://shop.urarakaaudio.com`) is a Color Me Shop storefront whose EUC-JP pages
+the transport decodes. It reads only the seller's newest-first AUDIO group listing
+(`?mode=grp&gid=2014361&sort=n`); the RECORD group (vinyl) and the category listings are not
+crawled. It takes one slot in the shared 17:00 JST pass; page and pacing limits are the
+shop-definition defaults in `src/crawler/shops/index.ts`.
+
+The storefront prints SOLD OUT in place of the price and lists every sold product after the
+purchasable ones, so purchasable stock is a prefix of the listing, normally one page. Discovery
+follows the listing's own next page only while every card on the page is unsold and stops on the
+page where SOLD OUT cards begin. Coverage is **complete**, so absent listings are deactivated only
+when that prefix is proven: an unsold card after a sold one, a missing or repeated product grid, an
+empty page, or a page without a next link whose `全N商品 A-B表示` range does not end the listing
+reports uncertain coverage instead, as does reaching the page ceiling.
+
+Cards come only from the main `productlist_lists` grid, not the footer recommendations that repeat
+the card markup. A displayed selling price maps to `in_stock` and SOLD OUT to `sold_out` with an
+unknown price; a price beside SOLD OUT, an inquiry-only or a zero price stays `unknown`. Leading
+markers such as `【未使用】 / ` or `【展示品】 / ` move to `conditionText`; lengths, quantities,
+variants and bundles stay in the model. Listing cards carry no category, so bounded detail
+enrichment reads a product page only when its `商品ID` matches the listing, and only that product's
+own type line (`<p class="product_model">`, e.g. `真空管 プリアンプ（中古）`). After removing the
+condition suffix, a trailing quantity and a construction qualifier, the line classifies only
+through an exact shared category alias or the shop's reviewed mapping, never keyword inference.
+The seller's category tree mixes types (`カートリッジ / アナログ関連`, `DAC / デジタル機器`) and is
+not read. The observed robots.txt (2026-12-03) disallows only `/cart/` for all crawlers (named AI
+crawlers also exclude `?mode=srh` searches, which are never requested), and the shop's legal notice,
+privacy policy and guide pages contain no crawling restriction.
 
 ## Optional capabilities
 

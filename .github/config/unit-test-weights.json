@@ -259,5 +259,6 @@
   "test/u-audio.test.ts": 10,
   "test/unclassified-category-sentinel.test.ts": 10,
   "test/unclassified-persistence.test.ts": 40,
+  "test/urarakaaudio.test.ts": 110,
   "test/workflow-organization.test.ts": 10
 }
