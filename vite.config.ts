@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 import { defineConfig } from "vite-plus";
@@ -6,6 +7,15 @@ import BalancedSequencer from "./scripts/ci/test-sequencer.js";
 
 function fromRoot(relativePath: string): string {
   return fileURLToPath(new URL(relativePath, import.meta.url));
+}
+
+// The relay bundle targets the Node.js runtime that its SAM template deploys.
+function lambdaNodeTarget(): string {
+  const template = readFileSync(fromRoot("./infra/audiounion-lambda/template.yaml"), "utf8");
+  const major = /^\s+Runtime: nodejs(\d+)\.x$/mu.exec(template)?.[1];
+  if (!major)
+    throw new Error("infra/audiounion-lambda/template.yaml must declare Runtime: nodejs<major>.x");
+  return `node${major}`;
 }
 
 function browserBundle(entry: string, outDir: string, fileName: string, name: string) {
@@ -82,6 +92,8 @@ export default defineConfig(({ mode }) => ({
             "tsconfig.json",
             "package.json",
             "package-lock.json",
+            "scripts/pinned-dlx.ts",
+            "scripts/lib/tool-dependencies.ts",
             "src/**",
             "frontend/**",
           ],
@@ -158,7 +170,7 @@ export default defineConfig(({ mode }) => ({
               build: {
                 outDir: "dist/audiounion-lambda",
                 emptyOutDir: true,
-                target: "node22",
+                target: lambdaNodeTarget(),
                 minify: false,
                 ssr: fromRoot("./infra/audiounion-lambda/index.ts"),
                 rolldownOptions: {

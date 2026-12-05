@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - uses: ./.github/actions/change-scope
@@ -37,7 +37,7 @@ jobs:
         id: db-docs
         run: echo "key=$(vp exec tsx scripts/docs/db-docs-cache.ts)" >> "$GITHUB_OUTPUT"
       - name: Cache generated schema documentation
-        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
             docs/public/db
@@ -46,13 +46,13 @@ jobs:
       # The SchemaSpy JDBC driver is downloaded from Maven Central on a cache miss only. The key
       # tracks the generator script, which is where the driver version is declared.
       - name: Cache SchemaSpy JDBC driver
-        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/docs/drivers
           key: schemaspy-driver-${{ hashFiles('scripts/docs/generate-db-docs.sh') }}
       - name: Configure GitHub Pages
         id: pages
-        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Validate module dependencies
         if: steps.scope.outputs.markdown-only != 'true'
         run: vp run docs:architecture:check
@@ -123,7 +123,7 @@ jobs:
                   raise SystemExit(f"missing static report link {expected_href} in {path}")
           PY
       - name: Upload developer documentation
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: developer-docs
           path: docs/.vitepress/dist
@@ -131,7 +131,7 @@ jobs:
           retention-days: 14
       - name: Upload GitHub Pages artifact
         if: github.event_name == 'push'
-        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: docs/.vitepress/dist
 
@@ -143,7 +143,7 @@ jobs:
       contents: write
       pull-requests: write
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Detect architecture-relevant changes
@@ -205,10 +205,12 @@ jobs:
           fi
 
           model="${CODEX_DOCS_MODEL:-gpt-5.6-sol}"
+          codex_package="$(node --import tsx scripts/pinned-dlx.ts --spec @openai/codex)"
           sed "s/{{SOURCE_COMMIT}}/${GITHUB_SHA}/g" .github/codex/docs-prompt.md > /tmp/codex-docs-prompt.md
 
           set +e
-          timeout 12m npx -y @openai/codex@0.128.0 exec \
+          # `codex exec` takes API-key authentication from CODEX_API_KEY, scoped to this invocation.
+          CODEX_API_KEY="$OPENAI_API_KEY" timeout 12m npx -y "$codex_package" exec \
             --ephemeral \
             --sandbox workspace-write \
             --model "$model" \
@@ -394,4 +396,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

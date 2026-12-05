@@ -16,7 +16,7 @@ runs:
       run: echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
     - name: Restore Playwright Chromium cache
       id: browser
-      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.cache/ms-playwright
         key: playwright-${{ runner.os }}-${{ runner.arch }}-chromium-${{ steps.version.outputs.version }}
@@ -27,14 +27,14 @@ runs:
     - name: Save Chromium cache
       if: inputs.cache-write == 'true' && steps.browser.outputs.cache-hit != 'true'
       continue-on-error: true
-      uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.cache/ms-playwright
         key: playwright-${{ runner.os }}-${{ runner.arch }}-chromium-${{ steps.version.outputs.version }}
     - name: Restore pinned Japanese fonts
       if: inputs.japanese-fonts == 'true'
       id: fonts
-      uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.local/share/fonts/hifiscout-noto-cjk
         key: noto-cjk-${{ runner.os }}-20230817-repack1-3-7d64b985
@@ -62,7 +62,7 @@ runs:
     - name: Save Japanese font cache
       if: inputs.japanese-fonts == 'true' && inputs.cache-write == 'true' && steps.fonts.outputs.cache-hit != 'true'
       continue-on-error: true
-      uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: ~/.local/share/fonts/hifiscout-noto-cjk
         key: noto-cjk-${{ runner.os }}-20230817-repack1-3-7d64b985

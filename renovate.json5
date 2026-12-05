@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:best-practices"],
+  "extends": ["config:best-practices", "group:vitePlus"],
   "dependencyDashboard": true,
   "platformAutomerge": false,
   "prHourlyLimit": 0,
@@ -10,6 +10,28 @@
     "vulnerabilityFixStrategy": "highest",
     "automerge": true
   },
+  "customManagers": [
+    {
+      "description": "Tools run outside the lockfile, pinned once in package.json toolDependencies",
+      "customType": "jsonata",
+      "fileFormat": "json",
+      "managerFilePatterns": ["/^package\\.json$/"],
+      "matchStrings": [
+        "$each(toolDependencies, function($v, $k) { {\"depName\": $k, \"currentValue\": $v} })"
+      ],
+      "datasourceTemplate": "npm",
+      "versioningTemplate": "npm",
+      "depTypeTemplate": "toolDependencies"
+    },
+    {
+      "description": "Versions annotated with a `# renovate:` comment in shell scripts",
+      "customType": "regex",
+      "managerFilePatterns": ["/^scripts/.+\\.sh$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n[A-Z_]+=\"(?<currentValue>[^\"]+)\""
+      ]
+    }
+  ],
   "packageRules": [
     {
       "description": "Automerge non-major dependency updates after CI passes",
@@ -21,6 +43,18 @@
       "description": "Require review for major dependency updates",
       "matchUpdateTypes": ["major"],
       "automerge": false
+    },
+    {
+      "description": "TypeDoc 0.28 and dependency-cruiser 18 parse sources with TypeScript 6.0; dependency-cruiser can silently cruise zero modules with an unsupported parser",
+      "matchDepTypes": ["toolDependencies"],
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "6.0.x"
+    },
+    {
+      "description": "semantic-release 26 requires Node.js 26.13 or later; the release job runs on the devEngines Node.js 22 runtime",
+      "matchDepTypes": ["toolDependencies"],
+      "matchPackageNames": ["semantic-release"],
+      "allowedVersions": "<26"
     }
   ]
 }

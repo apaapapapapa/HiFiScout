@@ -4,20 +4,24 @@ HiFiScout's developer documentation is built from complementary generated and cu
 
 | Tool | Responsibility | Version source |
 | --- | --- | --- |
-| TypeDoc + Markdown/VitePress plugins | TypeScript/JSDoc API reference | `package.json` documentation commands |
-| Redocly CLI | OpenAPI linting and static HTTP reference | `package.json` documentation commands |
-| dependency-cruiser | Normal-check/CI import boundaries and dependency reports | `package.json` `check:architecture` and documentation commands |
-| Mermaid.js | Generated architecture viewer | `scripts/docs/render-mermaid-architecture.ts` |
+| TypeDoc + Markdown/VitePress plugins | TypeScript/JSDoc API reference | `package.json` `toolDependencies` |
+| Redocly CLI | OpenAPI linting and static HTTP reference | `package.json` `toolDependencies` |
+| dependency-cruiser | Normal-check/CI import boundaries and dependency reports | `package.json` `toolDependencies` |
+| Mermaid.js | Generated architecture viewer | `package.json` `toolDependencies` |
 | SchemaSpy + SQLite JDBC | D1/SQLite schema and ER diagrams | `scripts/docs/generate-db-docs.sh` |
 | VitePress | Developer documentation site | `package.json` and `package-lock.json` |
-| Codex + vendored Archify | Optional reviewed architecture snapshot | `.github/workflows/docs.yml` and `skills-lock.json` |
+| Codex + vendored Archify | Optional reviewed architecture snapshot | `package.json` `toolDependencies` and `skills-lock.json` |
 
 Version pins belong to these executable sources; this guide does not maintain a parallel version
 inventory. Documentation tools do not enter the Worker runtime bundle. VitePress is installed from
-the root lockfile; command-specific documentation generators use pinned `vp dlx` invocations.
-A full build also needs Docker for SchemaSpy and access to the pinned package/image/JDBC sources.
+the root lockfile. npm tools that run outside the lockfile — command-specific generators, the CI
+release and documentation tools, and the Mermaid browser bundle — are pinned once in
+`package.json` `toolDependencies`: commands start them through `scripts/pinned-dlx.ts`, which passes
+those versions to `vp dlx` and refuses unpinned packages. Renovate updates those entries and the
+`# renovate:`-annotated shell pins. A full build also needs Docker for SchemaSpy and access to the
+pinned package/image/JDBC sources.
 
-TypeDoc 0.28 and dependency-cruiser 18 support TypeScript through version 6, while the application uses TypeScript 7. Their documentation commands therefore run with a pinned TypeScript 6.0.2 parser. Type checking remains the responsibility of `vp run typecheck`; these tools only convert or inspect the source model.
+TypeDoc 0.28 and dependency-cruiser 18 support TypeScript through version 6, while the application uses TypeScript 7. Their commands therefore add the TypeScript 6.0 parser pinned in `toolDependencies`; Renovate keeps that entry on 6.0.x. Type checking remains the responsibility of `vp run typecheck`; these tools only convert or inspect the source model.
 
 ## Architecture documentation
 
@@ -45,7 +49,7 @@ This canonical entrypoint runs in normal `check`/`verify` and the required CI `s
 source and target modules and the reason for the boundary; repair that dependency or move the
 shared contract to its owning layer. Do not add a suppression merely to pass the gate. CI's
 `ci:architecture` cache includes `.dependency-cruiser.json`, `tsconfig.json`, `package.json`, the
-dependency lock and both `src/**` and `frontend/**`.
+dependency lock, the pinned-dlx launcher and both `src/**` and `frontend/**`.
 
 The generated Mermaid source is intentionally published as well as the HTML viewer. It can therefore be reused directly in GitHub/GitLab or other Mermaid-aware tooling without reverse-engineering the HTML report.
 
