@@ -7430,6 +7430,1150 @@
         "https://github.com/apaapapapapa/HiFiScout/pull/830",
         "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
       ]
+    },
+    {
+      "id": "notification-candidates",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "a8d4d31632c87497e5cb6b338af82a74b41260fb8e43c5e067c2a992372ec78c",
+      "afterDigest": "08ff255ac3834e6c0a6e24423375d8822d8135cea823560e54e278778eb4c1f8",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 20, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "notification-matches",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "575d8f91ca9b868b60eeee19d3c92bea52b9e651392cb2f1a35480e01b3539db",
+      "afterDigest": "5745fb88781b5cd6da8741d9e641c6b94bc5c0f63454e0b1180331425f6a9c4d",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 78, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "notification-outbox-replay",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "77765259eb18cf1f298d060265ebf15daaed0b63927ca266189e0d52cc32beab",
+      "afterDigest": "ea5d448562fe44ebd086715b3c990af51efdc8105b23db238824c7353b915c02",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 6, rowsWritten 0, sqlStatements 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "auction-replay",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "5646ee3f7d236bb600c6aa1a3155e862e1df04e425ba051a7feb88b8db42439b",
+      "afterDigest": "8d3089b8d7c9bc5efca772325de71e51f1c36175d483129f05b657525c5064b8",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 2, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "auction-price-change",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "6c45b96c54c510d3cf2ca63bd4f0a89c3e29a7f8d430d29e52a8c10c61e753da",
+      "afterDigest": "56da9793b27b441220d2bdd8bab028b88d2f0c3c23190e01ff58ce9c6d782930",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 3, rowsWritten 5, sqlStatements 2) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "auction-catalog-shared",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "55819d23a50832367c3c0fec58edbe62cab0841fc6865751d37773d6766ba1b5",
+      "afterDigest": "8ed70ce784303abb538112eb428768179abc0583ffb2bc2405a6db3dc916d0cb",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 17, rowsWritten 0, sqlStatements 8) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "auction-catalog-replay",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "5bf5bd3beffae65eb23046df48ea6179207779ee7486e2cf35d5548fb52bf377",
+      "afterDigest": "14609f0a229ca0cdc40ebc435e52800d3606511681c02411dd6b6b5fb8cfaca5",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 2, rowsWritten 0, sqlStatements 3) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "auction-search-page",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "5d1340817e0a93c0801b2184d75e3f09bd7d7951a4897000d669f03595e2ff2a",
+      "afterDigest": "617e069ea7b873fe95cbf08f00a72066c8cd5bf9516499bdc68adce703c4d3c4",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 53, rowsWritten 0, sqlStatements 2) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "auction-search-filtered",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "7a8ad1ace1b1a52cfa9a24b0b8f392abb7bd64e4ab2c9bb9104366d91352ba9f",
+      "afterDigest": "fe427aa9eb9f512569351b8af89805c63dd38b043c8f9ee33275b78fd4a872d2",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 12001, rowsWritten 0, sqlStatements 2) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "auction-admin-status",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "104a50f72b51b2927b288dd5d9b24ecad2900300fae19d8638e67aa196e396e0",
+      "afterDigest": "9e469736126c7e115d34c6fd2d93037ab36e95ebeb90bac3d9d1d49c0bfbcd21",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 8002, rowsWritten 0, sqlStatements 6) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "crawl-checkpoint-inline",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "fdcd37eda7a3a6fd444b89756e9ea0cb77ff2ce71d69ca2651e87da21744332d",
+      "afterDigest": "3a5e6ed8737e7defc6dd88995de5eec248919a4ea278a36450c47a5cdd725cf2",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 196, rowsWritten 176, sqlStatements 59) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "crawl-checkpoint-split",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "9efd800740cb9b073cf1e98b794d0bdd48b77108c76e6fab5f84c2027ee24413",
+      "afterDigest": "53a4feb84de5186fbfa53e3b31b4bd44330c9445a4da64bd0bbef617f6e36579",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 316, rowsWritten 256, sqlStatements 99) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "crawl-do-retry",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "6dc38e8029f2f3c8e2777db1d109be40b5110a83c369792d9d0482ced106f77a",
+      "afterDigest": "7fc0d10ff56e2ae9310a4f6ca7d7070618b3621475f6545bc5022bafef7dbbb2",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (doAlarms 3, doStorageWrites 2) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "queue-export-redelivery",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "4ef06e8dee78a4fe9d534625762e3882345145c07f297c6024a645c3e2c10829",
+      "afterDigest": "92a3f9ccd33fa84945fd5d41bbcd936aaa7f8e683543747a6f1f5aaa9af35f8c",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (queueSends 0, queueRetries 0) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "category-prune",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "09227f1aed4412a5d8fdf26af71b17cd6d31d16288ecd9460671cf31d3cd968c",
+      "afterDigest": "a5b5a00f6fe4fdff5d90cab21779092bdcd4a2c4d307aa163267dfd085b53e62",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 241, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "search-new-total",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "5d4bd4e9a45ec1bd4bb5da2d8319b874663942ea31ba99a0334504a26a8fccd3",
+      "afterDigest": "6ef4595acea2260ea56c50809143ab698ee4aa6eb59a7af970a24b6b6f167a05",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 145, rowsWritten 0, sqlStatements 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "search-price-drop-total",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "04a9fe0ba5240652d745a8b06c7a99ece9774b7d04bce09c627db997850f28b5",
+      "afterDigest": "5453e919dfa123eacdcac89633e4bcafc42749d252b1b654fc7c2722dcf1d03f",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 181, rowsWritten 0, sqlStatements 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "projection-unchanged",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "db4d4a35ec07cac558ea44244bcc5a943ef4920bbd4fffda473bf3354bcbe92b",
+      "afterDigest": "df0b6d7b1e60ba0cc5b7614c66ae6e4cb560db30428c231f3c38ab65d2ade575",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 111, rowsWritten 0, sqlStatements 34) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "search-sync-catalog-offers-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "e5b793631f5c6faa51e63dc7864fe72e7986628d0f4f211e4e057e5948248eab",
+      "afterDigest": "dc5a833d9b27e8c24f576f76129d9a2af544925c129574b115ac4a7d232cd184",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 3519, rowsWritten 0, sqlStatements 51) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "search-sync-catalog-offers-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "bb75096964e2f7faebd29486eeeed3601579856aacb6f153a2458e98cfb0cd5c",
+      "afterDigest": "c659ed3b62f6948ac71f5e87892bd2c4976eeb021a64c2d8dcef0e2f60a2c64a",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 3519, rowsWritten 0, sqlStatements 51) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "search-sync-catalog-offers-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "0dee13def97d9f9b9663c1254ff8cc7f55d84c7300e0c27bebaddc93892d5b0d",
+      "afterDigest": "12f8f9c92065fd91440ee153e589834b15ae5e8c0d216be7986655d86bc07a71",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 3519, rowsWritten 0, sqlStatements 51) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "crawl-deactivate-missing-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "f1e6f325ac76ef805fc5af7a9b967603a6e27ff70ae18c9946099acba6887caa",
+      "afterDigest": "b518ca999b250c816bdc5cd00ecf0053b1c2028d353e2a05822e717346fbe4ec",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 816, rowsWritten 601, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "crawl-deactivate-missing-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "e0b01984b7dd537f55f78173b6f2d8b9e195094ff8fd8017ce088853c184e0cd",
+      "afterDigest": "8352f8390faf4d2b5fbd8fb7be9037b36b263ed656c3ef2a03b19426921b9f81",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 817, rowsWritten 600, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "crawl-deactivate-missing-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "9f05289e82480f99eff341313a8910be399b606a8014cd40eb398aae4e74c3b2",
+      "afterDigest": "f702511e2eb23691e6ac293b2468148a96b15274153d1a5f7ea34a34d3c0d52f",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 817, rowsWritten 600, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "crawl-expire-stale-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "b4744230ae98848215cb48ee4308657477ed58cbba51fab79bdb4ddabe22ad36",
+      "afterDigest": "b5491b998b718611c4ad28527ae23d7ec1fb082681ae15570d2bef4aa63e0ea0",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 610, rowsWritten 202, sqlStatements 4) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "crawl-expire-stale-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "29c4eaa4d57121a7eeef8df7dacb29d845c25b29e9755155c4ada675544c4a0e",
+      "afterDigest": "8c03d43a64ce62340fb68d1f0697a059d951f80cffe136c42b41f4d71a157d2b",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 610, rowsWritten 202, sqlStatements 4) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "crawl-expire-stale-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "a0ad60c625602a7b08393206bedc526653a6ea96a06e3104ff678b97d00cbb41",
+      "afterDigest": "771946e095e6efe2f162c29b00b98cf7e7870ce4dce9b0e25e0c211250fe782c",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 610, rowsWritten 202, sqlStatements 4) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "category-override-unchanged-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "71f5e0f2e304d6a91f9a400c9562fec0c61bc5fe2939d8755648ae5d02113475",
+      "afterDigest": "75338b0e57dfa51aed7ac99bb4db1b4a0118ebbd7ff9fd0d20f16e214321ad66",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 700, rowsWritten 0, sqlStatements 5, d1Calls 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "category-override-few-price-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "f3378841000d613a1c1a722b5c39b8a125673d97caae799baa9ad85aa1e51716",
+      "afterDigest": "fa43f9b2ea1293553181c81bddce4609180f150a089c35052cc62c723470c610",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 728, rowsWritten 12, sqlStatements 7, d1Calls 6) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "category-override-many-price-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "d46e4bb9df7904d5c522197e5efe00be97fe977e5933dff8260ca432676a8211",
+      "afterDigest": "2b096004cb316730db1e5d2060b8a08586cda69d25b7aaa3d3509dfe0fcc3245",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 3472, rowsWritten 1188, sqlStatements 203, d1Calls 9) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "category-override-unchanged-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "88e42b3e93014c47c9b531b230a6302756f2765812ada7282ecc775baa091346",
+      "afterDigest": "2bce69d2954b3d4b294c267822736a6809d1a30b753e281885a813442311071b",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 7000, rowsWritten 0, sqlStatements 45, d1Calls 45) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "category-override-few-price-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "aa2bb9991cb6f203c7505a373869a6529e978c0bbbdf4d9bbaae70042d5936c2",
+      "afterDigest": "4e019cedf2762bcb6a994b3b30a72f20f9f44e869c7d581b9e347eb47c80ff34",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 7280, rowsWritten 120, sqlStatements 65, d1Calls 46) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "category-override-many-price-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "947b5411f344f599fa17c7415604d52fe48adac5f70dd4a58f6364f9b001c385",
+      "afterDigest": "5ff57bd211775be88847dc7284e640949f5f9d53f7b81ae8bb1f22b2f2e7b54c",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 34720, rowsWritten 11880, sqlStatements 2025, d1Calls 85) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "category-override-unchanged-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "fc809df03edb97149782344b4289a2ef8dc8354e080629675eafbdc3f3b392b4",
+      "afterDigest": "a485bae8695c94656d86440aecd34a0f05a679a77b01d1baa6ced6f66320f734",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 70000, rowsWritten 0, sqlStatements 450, d1Calls 450) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "category-override-few-price-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "a399ac65078d19399b3eec44ab24d3e9769d516715a9dda94aebe457f7e2e546",
+      "afterDigest": "4f0c2c0486f25da8b3ab6a02fa1c3508165be9efb3f9c53ce832f5cf1ed67620",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 72800, rowsWritten 1200, sqlStatements 650, d1Calls 454) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "category-override-many-price-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "836072a01f6d9e19664931d02bbe86e96c77e0dedce5b5392cc64b886998aa13",
+      "afterDigest": "0150762b8b0f259bb013c933963a5d68c80f1bfdd64c6845956db5aa92fc3673",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 347200, rowsWritten 118800, sqlStatements 20250, d1Calls 846) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "dq-snapshot-unchanged-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "0fb6ebc4736af2d0d90f5d4fe5cac112d82db22a9c99ae07be224976e857bad2",
+      "afterDigest": "f72d0ba3568fe8e2d16dde36ba345832ff538e640f52188b63243a1274cea771",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 23, rowsWritten 5, sqlStatements 3) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "dq-snapshot-unchanged-5000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "bc3402a511ded9fd3895ba3fea8f50096b819f3c54439c54b0fd548ac2362255",
+      "afterDigest": "38d54736e5821be708826ae1953e2280e924aa4e0e21c0547f8f46b04367a5b4",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 23, rowsWritten 5, sqlStatements 3) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "dq-snapshot-changed-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "cb6f93ec74bf256b3800df9e20e508f88b92d487ccabdbd32ecfe636b69910cc",
+      "afterDigest": "078870f2923abf488d88b4065a7868e04ee9b21d0fe13ae515412075c0f923f2",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 2024, rowsWritten 5, sqlStatements 4) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "dq-snapshot-changed-5000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "bb705025b379ebbc93e980c7deb9d77bd62e92798f9204d12db390be73895cb1",
+      "afterDigest": "3fbca68447d760f1ade3e7b1997f4969b199c50162135be9ad12c9ed75f47569",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 10024, rowsWritten 5, sqlStatements 4) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-photo-search-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "44f5b36f70eca75e39901f24da582710a70133fe58f70fbf848532d19c601903",
+      "afterDigest": "ea45c910d01d28985b65f1fd13f9f7a83c58d1ef53d8d776dfdb8b3b31f8cf95",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 161, rowsWritten 0, sqlStatements 4) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-photo-search-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "f2ad59fc8b72ba225919e72f0cfd83015eca004821a53ebdc75cd8f93fd18cd6",
+      "afterDigest": "024a5a5b68538c49d750386e660c626d744d5de90789460f14b61388556c6293",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 161, rowsWritten 0, sqlStatements 4) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-photo-replay",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "d5d9a87a22a9ef849c50a4b734e9a5ce3e9fe84285bf01357b1a3347a77fb423",
+      "afterDigest": "e6c1ff5857f9f89c7f34ee39abecc70f93ed9f6db7f5064cc74e605726a11746",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 2, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-photo-update",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "e8138bc56b175c40e2226d5667237c9b7569b0a4a3d103ef9dd47ea25af48f5a",
+      "afterDigest": "ae59989528efe6fea00342c4704250e81ec332420413c783835d8f38520632b0",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 7, rowsWritten 1, sqlStatements 3) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-rows-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "b19022e125380282a193d14a82379c1408487074dd1998639b2efed1195c040c",
+      "afterDigest": "50b7764e1b59dfa93d7a5b33c44b5d94aa56ecef4591413c7bf2b18ad4e1ecc5",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 120, rowsWritten 0, sqlStatements 2) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-rows-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "7f580a6cc724ec4c568d20ece91e0db0e8efd10aafec44348fb29716eee002ea",
+      "afterDigest": "9f045335ac343faddcc579441d412c18c147fdbdde1743cf164c18ba0765c01e",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 120, rowsWritten 0, sqlStatements 2) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-rows-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "18f97366cde919944715bab1d45119035f81838f428c5df6c8b091a9c1518e51",
+      "afterDigest": "08d1f4fb78febbd49bd10b2120426e279bfb668a64b9c2ac54b56fe40f12a8bb",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 120, rowsWritten 0, sqlStatements 2) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-remediation-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "3e1344bed1f9525b69cb02493ef4990edc706eef34927409505271ed5ef2eed2",
+      "afterDigest": "e94228af8ab032109fac9d6a7ad8d59050832e21d7e46f1a88a80a7b7e2774f7",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 46, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-remediation-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "05513eb5d782d19fa86b058430e6e6c6ae7bb701a3cae948bb62f75526305392",
+      "afterDigest": "ababa838d324ae3db69742e63e34082626dc0c0eb6044aca871266bb7264cf69",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 46, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-remediation-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "ce84dc859303e4a37c6c0c4e19fe096c2e2ab7adb8d672acdcd2b4617a92e5ea",
+      "afterDigest": "8126ce99ba1aec94fbf2585ffc0df8f1df1aefca2fce77b17e66404a82eb6667",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 46, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-remediation-backlog-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "82f27082253236257ddae2e989f929dda28365cefe0ed21c40d16157909c0d3f",
+      "afterDigest": "8f02b6a0ef2663a1c3efdea004c700a12c5463bb417f5fff1cd5e3a2b0f24f76",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 37, rowsWritten 8, sqlStatements 18) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-remediation-backlog-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "ec1e20432eb7605e98043ae3aba77f3a627eafb1b10620ab043c2a2d3f43feaf",
+      "afterDigest": "836049c3363bdb6dfadc0715c2bccc26080533d6d41117c842982d7c56513625",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 37, rowsWritten 8, sqlStatements 18) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-remediation-backlog-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "27624c74581165a4544e6b4814dd28f1c4bc9bc8690974cb0c26cce82b844298",
+      "afterDigest": "873324ffda1617b283e2eccc73b4e67f8ecaab3112a062fd3c1beb499596d67c",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 37, rowsWritten 8, sqlStatements 18) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-duplicates-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "1f937c9e545dbb20ab6c2ae1c313066faf985ce7fc788777b67cb84700f2864a",
+      "afterDigest": "e2c24a12059d40eb3571161885a886c45402ae5ee5904e8593db00da01aaf45b",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 32, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-duplicates-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "2232d386408af8001de07b33b1bc9f1a504382f68b7a01e4a547d55f98adc5a7",
+      "afterDigest": "f1629a19e6c702d235cbac7ef0cda3fc1509a69a682509d891b5e36640285df3",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 32, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-duplicates-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "a0e737b365bdde7fd77bd009bbd0a77bbe63ee0240cd0e0e0e4d63a7bc0f2e15",
+      "afterDigest": "13ae80be06d260dfa46f3546de9fd4f1dc15bf5d60bd207f03773bb8fb38a458",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 32, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "candidate-publication-unchanged-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "750bba7afe255ee6c88ba1d5c4ca1744cf0cdb0767d2139bcc2d31730b6350cd",
+      "afterDigest": "4ff04808d96a315ea839a899091441e9eece52ba0d4e0ea06467a7662b2db181",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 411, rowsWritten 0, sqlStatements 2, d1Calls 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "candidate-publication-timestamps-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "3307633911d5b254c1d23405b87a318621e55d05d2ad0c7dc27fec986afecc39",
+      "afterDigest": "a2936732ac228a6f9fe1410a94b684e2b735d33c79b43d580365de273dc1716f",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 610, rowsWritten 250, sqlStatements 2, d1Calls 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "candidate-publication-few-changes-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "aec5e8498dc61645b7092c8240b760cc47231611c5e18b48e50ad7888926d1fc",
+      "afterDigest": "85eff4fdd44ecd3e1b087d72711609ebb79d67fc708462f5aa16741827ab1838",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 416, rowsWritten 6, sqlStatements 2, d1Calls 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "candidate-publication-many-changes-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "8f08ce0834d7b1a4742f71d5d4508ae3629a23ae46c64168b2310bc91c21dda1",
+      "afterDigest": "484115bd8fa9119f125380578f1dbfd3b9c753d8696a86986e3e2de5116a1911",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 1004, rowsWritten 446, sqlStatements 2, d1Calls 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "candidate-publication-unchanged-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "f8c03ab8a96161408df94bd128f18df0bce333c8e499f19c564cb11f4bb9a686",
+      "afterDigest": "4226ef39a63a078e8437380240a873760b4e39c23e7240035d0b8b6af1936cd7",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 4110, rowsWritten 0, sqlStatements 20, d1Calls 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "candidate-publication-timestamps-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "e4b787d1011d714aa84e7e53933964b18c7ce3235a00825c8ff497cd5f8136a7",
+      "afterDigest": "8f3fba4e8a155a4ef15814a54e8794501e0b1d0f12c509f09736e86568df1446",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 6100, rowsWritten 2500, sqlStatements 20, d1Calls 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "candidate-publication-few-changes-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "dee7295a0f17edaafa761c4334a6cdb64877ffc0935bbaa2da93b7a76c3c4f5e",
+      "afterDigest": "2bc10b0b607d801e8651087cc3f9745c0ef04008bd4744e3836810f6aefe8b1f",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 4160, rowsWritten 60, sqlStatements 20, d1Calls 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "candidate-publication-many-changes-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "2e39635f32adfe45caf518cc110ead8a4a2b564d910c596d7bd1c407b783f154",
+      "afterDigest": "65cd5c6fe5342fc57b2fe08b83968998b65d8536ff60b3eba75355dee2f865ba",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 10040, rowsWritten 4460, sqlStatements 20, d1Calls 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "candidate-publication-unchanged-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "76c5af2c96cea0ee05783837d410304832fc755d1a092dfd305035b872f5c496",
+      "afterDigest": "17cdb9fa95bf77738ad3479b43cfff629caf417513e1a6345b03557207d4ae51",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 41100, rowsWritten 0, sqlStatements 200, d1Calls 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "candidate-publication-timestamps-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "a69b6379eb43bb0f0922a556111d67083f2127a19210f43b6d8e6866bea42343",
+      "afterDigest": "81b77137e80806b39e702828f28154edc8e7479977056487aa69a32fcddd39ac",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 61000, rowsWritten 25000, sqlStatements 200, d1Calls 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "candidate-publication-few-changes-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "d0be1e3a50be74bd3ac333c71ee72ebe877a9a79013bba3fff50be548ce9ce3d",
+      "afterDigest": "f120b1e91fca28f4394019b48f972484d61d3d48f67a9ef48b93e7bb083cc00f",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 41600, rowsWritten 600, sqlStatements 200, d1Calls 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "candidate-publication-many-changes-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "b309d9fc8b3cd99e1a8d814bae43c45cd93468411a232b979d247393c8775f4f",
+      "afterDigest": "9ad2b33af82061bd7c9bdd111a8007eb52407f88fed5996d312a6e6ae14b2d86",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 100400, rowsWritten 44600, sqlStatements 200, d1Calls 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-verification-claim-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "a5be18a4167dd87f29dc7415974e9110a72c0723c3d4263af83d8aa64c77b602",
+      "afterDigest": "f77928c82c6f7e3e13d3e039a05fae4c3bf3e7c632501477cf991ee5275c6ea4",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 94, rowsWritten 5, sqlStatements 4) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-verification-claim-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "e9df11f5cf93f63206493584927198a409912982003de883b591659dd3264d81",
+      "afterDigest": "26fec97cbe68853ff077ea048d45d0486687ef091094dac6fa9e8b6edd58813f",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 94, rowsWritten 5, sqlStatements 4) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-verification-claim-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "20ac3a333ca8254aa7f0751f4dc8c42ecc63c60b87dd296295f2a1b142f05bcf",
+      "afterDigest": "8c09c4cf59d6ccc57e2ada253be839fa72af638cd1e15993b08d903e8146cac4",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 94, rowsWritten 5, sqlStatements 4) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-interleaved-50",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "797985191a95822c0fe91a7460bca783d5883ada3e6007daa0667051edf45b6c",
+      "afterDigest": "2af141970cee5653114cc530e42ee231d678449c68c915fe6e1d0cafa3a4d08d",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 272, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-interleaved-200",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "9d0a25455a46ac4e1839f7bb0ab0249541fba4bfa713f92f4e9fcb7e41d46a0f",
+      "afterDigest": "74bb19708ff5892dcac62d16c1be050ac5644240a57c1c5ab92b30623b194956",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 272, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-interleaved-800",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "3d486d48327221c05ad10fe8b543a0efe43f7392e618054213ae9140c62e1c7d",
+      "afterDigest": "ed0c37dde6d96e196ff134faa987e143364649aa0dc32df33aeecb214a0d3f17",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 272, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-dominant-50",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "89c0a403f57c83574e60fafd27a1caff279f2f767da9664313ee2adb76c2b788",
+      "afterDigest": "fbf24f406c29d257934b0ec175aec4d90de995dc20809ad70eb3d133cbd27e7b",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 105, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-dominant-200",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "f36118d7995da092f91c0a7ac59de79e13edd815bb85b79d652954898c8bfaeb",
+      "afterDigest": "223b211898918659c8e8cdff9f2415db988bd94ff05013eae524e8ac4dee90f2",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 105, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-dominant-800",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "ef19c90169db850d85a31b977356f0505f89601de41350ce88c71d037fdd607a",
+      "afterDigest": "fedfc79dc7f6159ef0a7c99a7546333d7a18f4fc9dd2169d88c098052d9492b3",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 105, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-backoff-50",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "c4e739d603c3115bd455adbdc8013738ebc9cf6116e20b0b8a5bf18f66dd2010",
+      "afterDigest": "bfbe080a0a4ff8a489b59eef1559789394dc5ac5286ca825cf818bc3ef1dd47d",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 236, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-backoff-200",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "6adfdfa9f4377c5c160a6900dcbc6f5431255c39f98b5fcf15c2da29b21bc98e",
+      "afterDigest": "54b02b3385d8bbb18011c682fa669eacd82438e03b80e062ee6de5bd65d0622a",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 236, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-backoff-800",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "23c71f88849a9ef02dd07c8c24bd95e028344644ab7385cbefef49dd8a65e727",
+      "afterDigest": "36daf67f52dfe8511b6e46ad9e95af84b233b13fc26b20d8778a4253125fa2bf",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 236, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-spread-20",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "8eb581653b74ab470ecc6e19976a010231c956b1fdeb4c089e1e20e1eb75abd4",
+      "afterDigest": "40dad8766cd7af1ac0ca3655343c2ed276362f488e1fea0b2d3e784f790926f9",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 338, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-spread-60",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "5e34c46e23c356254a663afd100458beba6b32c9fc96fbe1c9e84779e0e0f998",
+      "afterDigest": "c79125f6173fc0f6dd66125986196b2568da56bb9eacd9640b0f8141e604c012",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 938, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "inventory-recheck-confirmation-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "ee5d39bf53b270b0311c03c3f3dc743023d737ae879ce1cce5b4f33cb3c0dd5f",
+      "afterDigest": "d575466ea78a8ec4e986adc5400f20ae537acb54af8ce584ca9c18e6da4b3499",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 2, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "inventory-recheck-never-attempted-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "074902a1c7a512bfe20d9e6658ab49101cae63a0d02dde7920ec1bda1dd1faef",
+      "afterDigest": "0e371ab320e2fac9b35ad81c7b87b693f4e22215cdc24e4f572ba542d769f007",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 3, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "inventory-recheck-oldest-attempt-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "82b3fb74e7b47ec8f2b2e48e4fdd6ee0ca2f4913faf84e9f58d1a746efba75d7",
+      "afterDigest": "0768733b93da538c4f65b066c66d7bd0d9f732cf033c8619a9abf499554152c9",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 4, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "inventory-recheck-confirmation-5000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "ad6c7ba41b0b44475faf98658c23ae5aac0ef1136c30029dfc592d2f9baca100",
+      "afterDigest": "6f775a96a28c3f3931b93c8041d5a97af6d62d5401daa825718ae4319bf1b0df",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 2, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "inventory-recheck-never-attempted-5000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "f061f118ef3f5478ab47a5f5470886cfd19e2413e5ef9909030b3c77ba14528a",
+      "afterDigest": "a14ea2d0995e7cc705b6bf860920bb0fc91833721bdd7c897d5f78c521874749",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 3, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "inventory-recheck-oldest-attempt-5000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "14dd8b4991982b23740c515bcaba89e747daaa39004be1bde613759c0d7a693e",
+      "afterDigest": "b654cb17274124f0b7157b5269d9af94d0968ee9ff6c0d616921507a4f10472d",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 4, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "manufacturer-alias-fresh-isolate-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "f763cf7121403343a11a9ac3ba89dd3bcd185332dd41a08dffbbf422233f6de5",
+      "afterDigest": "3cebb91a49464f705b77ca5fa19db949e42ef3cae00989a1edfcd37e33fa20da",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 2, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "manufacturer-alias-fresh-isolate-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "07f71058615c51244bb330a86590898a32e7827c559a7d887db4da34d22cb1d2",
+      "afterDigest": "be878672fe4a32a440d8078c4ae3a7046048aab41ebf8e3f4a097385d3b0983e",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 2, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "manufacturer-alias-rebuild-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "e6305631ca7c9a0c45b9a384852ad639bbb3731ae1fcde213ffb3a61e04f1783",
+      "afterDigest": "e03002254a6e27b53ac8750f6b8ff44ca848c8fb55d532ffb8dd7cac1aa7cc5b",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 2957, rowsWritten 1, sqlStatements 3) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "retention-history-100",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "b5f9e2218b8359119265a56e84ee6846a9c44968721523aa12b9a2befab09e85",
+      "afterDigest": "367e289593de0d4d469d46553e35c4f0eced89ac79eb6183a94905498dab31fc",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 2528, rowsWritten 500, sqlStatements 10) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "retention-history-1000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "b31f03833cac81ca2954c91df5f1820c1c8a1c73e2e8bc22f733b214734a8963",
+      "afterDigest": "db6e771c3f5cf6290399e5cf997598ecfc35027257003992aeabb38d0566e4ca",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 2528, rowsWritten 500, sqlStatements 10) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "retention-history-10000",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "b052b4a175360a38fd19740c705b001068aac5f5aa649c996444940b06050c94",
+      "afterDigest": "cab14821805e1f9b4e3a7664a222271b1a0da3829dea241b9e4e32d51b48228b",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (rowsRead 2528, rowsWritten 500, sqlStatements 10) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "maintenance-continuation",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "8be54a282282a11d8dda1012bfb1b6af6ba0748d6c8765fd5fa811ea3a199838",
+      "afterDigest": "5e823c4d858502b5fe4a4ecd2de19960c5db0d116e8dbfafeffc73e5f50eea81",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (d1Calls 49, sqlStatements 49) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "daily-schedule",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "1fce47f029699f9c16ed007f2fe80c7caf5f2657d34e3f8888cd395e03f448d2",
+      "afterDigest": "326b8974d734c8d73ea45060877635fb044d175b0952c2f5db5922e922cd496d",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. This case (scheduledInvocations 337, crawlDispatches 48, plannedPages 1222) has exactly identical measured metrics against base 64f6ef90; fixtures, application queries and absolute limits are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "cpu-dynamic-audio-parse",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "51446b34fe25e471fad92163e637c92bb3810dcecf7bb866e83f8d48e7b94c49",
+      "afterDigest": "9609e4b7c272fd52f25047783b9b3f3848a1c70fe7c6a08aaffd6eae272aa4cb",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. Same-runner alternating median-of-three parser CPU: 152.788 us at base 64f6ef90 on Node.js 22 vs 145.963 us with the candidate on Node.js 26 (ratio 0.955, paired limit 1.786; relative 14.013 vs 13.433). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "cpu-dynamic-audio-normalize",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "65f87ccc3362fd582c3cfa7de3c36e145e884ab1f2fb74a88b44d628df415337",
+      "afterDigest": "6c308d667603a0956e1dc6fab1d107047218d10bb944e18bff63a20dcd4d30e3",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. Same-runner alternating median-of-three parser CPU: 890.652 us at base 64f6ef90 on Node.js 22 vs 1097.188 us with the candidate on Node.js 26 (ratio 1.232, paired limit 1.752; relative 287.126 vs 367.701). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "cpu-dynamic-audio-discover",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "c85c36386a28605dbb41a07e201a75e1fd09112768d814a0f8217e81cf20830b",
+      "afterDigest": "cdec5fdebafc7cfb3ca41380edec18708c3d44a2b66a95632a78b5d1ee14d240",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. Same-runner alternating median-of-three parser CPU: 5.136 us at base 64f6ef90 on Node.js 22 vs 6.825 us with the candidate on Node.js 26 (ratio 1.329, paired limit 2.792; relative 0.48 vs 0.583). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "cpu-hifido-parse",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "b43e68c910f13b0718fc8bdc768d07953fa6e6ab2dd7cbf284b872ff508ae1a5",
+      "afterDigest": "8705b1df4e6c761b2a95c7b78be1531cc5a8da1f89c5bf01e3e1e6dbc90e341e",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. Same-runner alternating median-of-three parser CPU: 279.337 us at base 64f6ef90 on Node.js 22 vs 258.526 us with the candidate on Node.js 26 (ratio 0.925, paired limit 1.812; relative 8.1 vs 7.443). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "cpu-hifido-normalize",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "941e7a7456a0fc249b4ad89a9459ca584eb21b982f930852425046cc6c0c14d4",
+      "afterDigest": "88dc76ad1c0c680284263c72760128a9af4b003e340d645682a649f98d0f54d3",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. Same-runner alternating median-of-three parser CPU: 2238.478 us at base 64f6ef90 on Node.js 22 vs 2126.88 us with the candidate on Node.js 26 (ratio 0.950, paired limit 1.752; relative 307.946 vs 299.357). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "cpu-rewire-parse",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "80882b2503ee72cf9cd4b2c2e9cc7c62a1dbc556b746b5b3fe7848a5a7d38ce8",
+      "afterDigest": "2388e7a1883a01df9157900230f0d3713614e1990b8dcccf1d72895a1666a5eb",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. Same-runner alternating median-of-three parser CPU: 387.06 us at base 64f6ef90 on Node.js 22 vs 386.6 us with the candidate on Node.js 26 (ratio 0.999, paired limit 1.762; relative 42.001 vs 43.918). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "cpu-rewire-normalize",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "3776e1a459051bffd5d1420e0f21c395e6937822780f1e62a21e2aaf7638cdf7",
+      "afterDigest": "e368377ac933e792118f1a439edf9968b41926025bc25eaeeb65201fd491bea8",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. Same-runner alternating median-of-three parser CPU: 3554.375 us at base 64f6ef90 on Node.js 22 vs 3552.857 us with the candidate on Node.js 26 (ratio 1.000, paired limit 1.752; relative 282.719 vs 283.136). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
+    },
+    {
+      "id": "cpu-rewire-discover",
+      "baseSha": "64f6ef90fedfa1b50becb1c545a35e53514918e4",
+      "beforeDigest": "90f79ae20e059fb17e58078e7e380623f8142d5c2c3196ddd1d5a986086eae31",
+      "afterDigest": "ef0b24acbdabc31c7a6fd925fe906e5168ed14a043b3a9132432220f716ea133",
+      "reason": "Reviewed runtime update from PR #831: the devEngines Node.js runtime moves from 22.23.5 to 26.14.0 (V8 12.4 -> 14.6, the same bundled SQLite 3.54.1), with @types/node 26.6.11 and semantic-release 26.0.1 in the lockfile and tool pins. That changes every sample's Node.js/lockfile profile; application sources, test helpers, fixtures and limits are unchanged. Same-runner alternating median-of-three parser CPU: 13.788 us at base 64f6ef90 on Node.js 22 vs 13.678 us with the candidate on Node.js 26 (ratio 0.992, paired limit 2.080; relative 1.513 vs 1.547). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; all 96 of 96 deterministic samples keep identical metrics. This accepts the measured runtime profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/831",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47581088661"
+      ]
     }
   ]
 }
