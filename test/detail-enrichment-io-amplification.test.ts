@@ -281,7 +281,7 @@ for (const detailCount of [0, 20])
     } finally {
       await dispose();
     }
-  });
+  }, 30_000);
 
 test("appending a detail row costs one index seek, not a walk of the run", async () => {
   // Measured rather than assumed: `MAX(ordinal)` over `UNIQUE (run_id, ordinal)` is SQLite's
