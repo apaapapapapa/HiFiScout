@@ -6275,6 +6275,1161 @@
         "https://github.com/apaapapapapa/HiFiScout/pull/829",
         "https://github.com/apaapapapapa/HiFiScout/actions/runs/47373748870"
       ]
+    },
+    {
+      "id": "load-contracts",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "92c4e7ccafa7462a8b74d8811437b46f7dec03fc19b0abb49c8282603eb7d17a",
+      "afterDigest": "007a326a8d378bf4e4202b1c513ba4f4fcc43e5bfa06f13afecb474d8385ec82",
+      "reason": "PR #830 changes src/db/admin-csv-import-repository.ts (json() wrappers keep its revision and receipt before-image arrays as JSON under SQLite 3.54), a D1 repository no contract owned, so the gate reported an unregistered load boundary. This registers the existing admin CSV DB family src/db/admin-csv-* as the admin-csv-import contract with its existing real-workerd suite test/admin-csv-d1-budget.test.ts, which asserts bounded duplicate checks from 100 to 10,000 catalog products and zero writes for unchanged, repeated and retried edits, and the migrated-schema suite test/admin-csv-import.test.ts; both passed (22 tests, 18 s locally). The contract records no samples, and every existing contract, suite, sample, environment and absolute limit is identical, so no ceiling is added or relaxed. This record approves only the contract digest transition, not any failure waiver.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "notification-candidates",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "2268d1bd27696cb83f19d537c644f73d685b616f5cb291f995b9a0e6d2cbf20a",
+      "afterDigest": "a8d4d31632c87497e5cb6b338af82a74b41260fb8e43c5e067c2a992372ec78c",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 20, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "notification-matches",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "139a78c004af8fbdfe787b947d56ed16662e9169f89e73ab4858255483bfc9b5",
+      "afterDigest": "575d8f91ca9b868b60eeee19d3c92bea52b9e651392cb2f1a35480e01b3539db",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 78, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "notification-outbox-replay",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "82c9f01584cd52def9181dcc82ba2903389e70815211d53322bdb2ae4e5b33d9",
+      "afterDigest": "77765259eb18cf1f298d060265ebf15daaed0b63927ca266189e0d52cc32beab",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 6, rowsWritten 0, sqlStatements 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "auction-replay",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "18dbd1e4b460d605fde7a61a110bf3a2f969267744f200b24d1ef709c51a23b9",
+      "afterDigest": "5646ee3f7d236bb600c6aa1a3155e862e1df04e425ba051a7feb88b8db42439b",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 2, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "auction-price-change",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "002cd0e30e79684b7e47d2a0b2772b1a4f021fc4795b65d73d5c5660aa805b82",
+      "afterDigest": "6c45b96c54c510d3cf2ca63bd4f0a89c3e29a7f8d430d29e52a8c10c61e753da",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 3, rowsWritten 5, sqlStatements 2) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "auction-catalog-shared",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "4393e576c841f67dd7f4c4426ab7cf6f6feb47bc051a0ea2f055bf22a066145c",
+      "afterDigest": "55819d23a50832367c3c0fec58edbe62cab0841fc6865751d37773d6766ba1b5",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 17, rowsWritten 0, sqlStatements 8) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "auction-catalog-replay",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "eba1e58b501e1dba90cffd9e147685b7d86da5988d82c0cb6219e7048153b2fb",
+      "afterDigest": "5bf5bd3beffae65eb23046df48ea6179207779ee7486e2cf35d5548fb52bf377",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. The new workerd's Durable Object SQLite reads fewer rows for the same unchanged replay: rowsRead 4 -> 2, rowsWritten 0 -> 0, sqlStatements 3 -> 3 against base b4b3f9ab, reproduced locally on both workerd builds. Per-statement cursors show only the pending replay-cursor lookup (auction_catalog_replays JOIN catalog_match_cache ... ORDER BY r.rowid LIMIT 1) moving from 3 to 1 rows read while returning the same empty result; the other two statements still read 0 and 1. Fixtures, application queries and the absolute 10/0/3 limit are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "auction-search-page",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "df21c85b1b4d19703c7a9cda82d0c6b06fad361ccfd612c30cb36d90fafa923b",
+      "afterDigest": "5d1340817e0a93c0801b2184d75e3f09bd7d7951a4897000d669f03595e2ff2a",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 53, rowsWritten 0, sqlStatements 2) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "auction-search-filtered",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "25b875a4ba86936f99c16c0fb34327ea532404f294da5120c0280231cdab8dfa",
+      "afterDigest": "7a8ad1ace1b1a52cfa9a24b0b8f392abb7bd64e4ab2c9bb9104366d91352ba9f",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 12001, rowsWritten 0, sqlStatements 2) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "auction-admin-status",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "b417f8756dd940291f297b697c07a1cfa16beeb0f997d9233db5ed7415a00b73",
+      "afterDigest": "104a50f72b51b2927b288dd5d9b24ecad2900300fae19d8638e67aa196e396e0",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 8002, rowsWritten 0, sqlStatements 6) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "crawl-checkpoint-inline",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "b08aef72138db2ac5fd96cdd9344fdca7aef40914834e2a41e3b49ae0bfe4367",
+      "afterDigest": "fdcd37eda7a3a6fd444b89756e9ea0cb77ff2ce71d69ca2651e87da21744332d",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 196, rowsWritten 176, sqlStatements 59) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "crawl-checkpoint-split",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "01fefa84d5db7d7ccb8ab836552b8d7bbe454f7ce5fcabdbb458df43345c75a3",
+      "afterDigest": "9efd800740cb9b073cf1e98b794d0bdd48b77108c76e6fab5f84c2027ee24413",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 316, rowsWritten 256, sqlStatements 99) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "crawl-do-retry",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "c94f3162133aba3a95fabb6d107884003eee794e8d46e4644965baba8f443e23",
+      "afterDigest": "6dc38e8029f2f3c8e2777db1d109be40b5110a83c369792d9d0482ced106f77a",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (doAlarms 3, doStorageWrites 2) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "queue-export-redelivery",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "96f9ff1e233618311850280be4ff18f8fac2502f209d37587dff611caccd8460",
+      "afterDigest": "4ef06e8dee78a4fe9d534625762e3882345145c07f297c6024a645c3e2c10829",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (queueSends 0, queueRetries 0) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "category-prune",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "95fc673aac53e53c7536a02fd13c51ace694363898c31a92fa187d3d8bf46c6d",
+      "afterDigest": "09227f1aed4412a5d8fdf26af71b17cd6d31d16288ecd9460671cf31d3cd968c",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 241, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "search-new-total",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "e8b0a96a42283bb77b4ef49b5f445e6f4277b7c075ff61be606ba9642a5c5347",
+      "afterDigest": "5d4bd4e9a45ec1bd4bb5da2d8319b874663942ea31ba99a0334504a26a8fccd3",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 145, rowsWritten 0, sqlStatements 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "search-price-drop-total",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "1bb70578c83446c6b969110fc17e8e19fab50a31ad5f682adcf74a7d134e01f2",
+      "afterDigest": "04a9fe0ba5240652d745a8b06c7a99ece9774b7d04bce09c627db997850f28b5",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 181, rowsWritten 0, sqlStatements 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "projection-unchanged",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "40548b088571266de7bc075b12c714b98fb14072325cf0c152be131ad32177a8",
+      "afterDigest": "db4d4a35ec07cac558ea44244bcc5a943ef4920bbd4fffda473bf3354bcbe92b",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 111, rowsWritten 0, sqlStatements 34) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "search-sync-catalog-offers-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "0f40c18279a3ceb280b12b544bceec55248b0f04390b6a9b9ab64b86b4ea26c3",
+      "afterDigest": "e5b793631f5c6faa51e63dc7864fe72e7986628d0f4f211e4e057e5948248eab",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 3519, rowsWritten 0, sqlStatements 51) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "search-sync-catalog-offers-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "c6ab688277cc0b23b034da6202d1c3220e4c4a60cf8cbbb6a802e04ec8a21731",
+      "afterDigest": "bb75096964e2f7faebd29486eeeed3601579856aacb6f153a2458e98cfb0cd5c",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 3519, rowsWritten 0, sqlStatements 51) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "search-sync-catalog-offers-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "b63e48f70bfd87725242121e166b98e952026d374ac2afc998f367fcc8625c97",
+      "afterDigest": "0dee13def97d9f9b9663c1254ff8cc7f55d84c7300e0c27bebaddc93892d5b0d",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 3519, rowsWritten 0, sqlStatements 51) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "crawl-deactivate-missing-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "a5cdd389cc382c82b68cfcdb890ad2a70acdcf4a4bc9ca78e6c6b6d85416a8d8",
+      "afterDigest": "f1e6f325ac76ef805fc5af7a9b967603a6e27ff70ae18c9946099acba6887caa",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 816, rowsWritten 601, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "crawl-deactivate-missing-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "b6a2aac40fe7e4fe338f27a87dfcde40757680a68925ee8c1b12315274ecb170",
+      "afterDigest": "e0b01984b7dd537f55f78173b6f2d8b9e195094ff8fd8017ce088853c184e0cd",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 817, rowsWritten 600, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "crawl-deactivate-missing-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "fc968167171b97329e8ae443cd839b71b58e5ec0fa4c625ab2664db0c5f36a41",
+      "afterDigest": "9f05289e82480f99eff341313a8910be399b606a8014cd40eb398aae4e74c3b2",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 817, rowsWritten 600, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "crawl-expire-stale-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "d52b2f4c0556565e558fd80e7db280e8822d23af2020e5cc09394443c6724012",
+      "afterDigest": "b4744230ae98848215cb48ee4308657477ed58cbba51fab79bdb4ddabe22ad36",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 610, rowsWritten 202, sqlStatements 4) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "crawl-expire-stale-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "0d6f796e99b964f64cfd9caef28add7ddc21925416e932d646e834f9e9b60316",
+      "afterDigest": "29c4eaa4d57121a7eeef8df7dacb29d845c25b29e9755155c4ada675544c4a0e",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 610, rowsWritten 202, sqlStatements 4) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "crawl-expire-stale-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "0536e28d74de88a8862ade528e6d8b977d0a46beb0fee1507ff3b3fc6de93fe4",
+      "afterDigest": "a0ad60c625602a7b08393206bedc526653a6ea96a06e3104ff678b97d00cbb41",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 610, rowsWritten 202, sqlStatements 4) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "category-override-unchanged-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "aa7fe7f9402a39f1eb54232bcf4b60c5f903f18f82af2fd72d5707e2005f6982",
+      "afterDigest": "71f5e0f2e304d6a91f9a400c9562fec0c61bc5fe2939d8755648ae5d02113475",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 700, rowsWritten 0, sqlStatements 5, d1Calls 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "category-override-few-price-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "1ae8579ba606f10a4a8b570da96f52a04797dfc134f0d7004686ef90250da76b",
+      "afterDigest": "f3378841000d613a1c1a722b5c39b8a125673d97caae799baa9ad85aa1e51716",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 728, rowsWritten 12, sqlStatements 7, d1Calls 6) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "category-override-many-price-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "84775a93a78b2ac3312f944cd2c026eb2d8861dd46f7d11eb9165e6254f7d16c",
+      "afterDigest": "d46e4bb9df7904d5c522197e5efe00be97fe977e5933dff8260ca432676a8211",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 3472, rowsWritten 1188, sqlStatements 203, d1Calls 9) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "category-override-unchanged-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "537451ea9a6e7f08dfc7674ec00ddf3feaa7beb0fb90be48831a3578f7af33c5",
+      "afterDigest": "88e42b3e93014c47c9b531b230a6302756f2765812ada7282ecc775baa091346",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 7000, rowsWritten 0, sqlStatements 45, d1Calls 45) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "category-override-few-price-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "e7a709b416f363dc239d2503da5ed55866989f3e321e59a22d418aa253881ac7",
+      "afterDigest": "aa2bb9991cb6f203c7505a373869a6529e978c0bbbdf4d9bbaae70042d5936c2",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 7280, rowsWritten 120, sqlStatements 65, d1Calls 46) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "category-override-many-price-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "b792a71dcc6d3dab968ba0da695edcdf4a3ae2e6492686942161eab449574f70",
+      "afterDigest": "947b5411f344f599fa17c7415604d52fe48adac5f70dd4a58f6364f9b001c385",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 34720, rowsWritten 11880, sqlStatements 2025, d1Calls 85) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "category-override-unchanged-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "2134a09ae1a0b61dc24240e79fc5a610baf9eca35f79e9abc98941f96c65b985",
+      "afterDigest": "fc809df03edb97149782344b4289a2ef8dc8354e080629675eafbdc3f3b392b4",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 70000, rowsWritten 0, sqlStatements 450, d1Calls 450) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "category-override-few-price-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "08be0db9bb3f189acb8e8c9cbda9a13afc56e4d652094ecd833d4a307e44f8f4",
+      "afterDigest": "a399ac65078d19399b3eec44ab24d3e9769d516715a9dda94aebe457f7e2e546",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 72800, rowsWritten 1200, sqlStatements 650, d1Calls 454) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "category-override-many-price-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "dff7e7583737c0965da6dc6e5421d070ef3225d96a5c6de5adc18dcfa5802985",
+      "afterDigest": "836072a01f6d9e19664931d02bbe86e96c77e0dedce5b5392cc64b886998aa13",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 347200, rowsWritten 118800, sqlStatements 20250, d1Calls 846) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "dq-snapshot-unchanged-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "d410b1045a11b6b0c49703c945c77407e67b6fe3335eb389843e723d34088bb3",
+      "afterDigest": "0fb6ebc4736af2d0d90f5d4fe5cac112d82db22a9c99ae07be224976e857bad2",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 23, rowsWritten 5, sqlStatements 3) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "dq-snapshot-unchanged-5000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "d8c242743d2d98e40558531b339752f35695b6584dcb6af672b3952ec771f871",
+      "afterDigest": "bc3402a511ded9fd3895ba3fea8f50096b819f3c54439c54b0fd548ac2362255",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 23, rowsWritten 5, sqlStatements 3) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "dq-snapshot-changed-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "aac905f74fd041b935a6fe824a385a3d0577b6b01fa3eea3cd3e493e75970135",
+      "afterDigest": "cb6f93ec74bf256b3800df9e20e508f88b92d487ccabdbd32ecfe636b69910cc",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 2024, rowsWritten 5, sqlStatements 4) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "dq-snapshot-changed-5000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "d20d6c40ae8fad887d2df20e6bae64b09e58158cd42d47a43a8307650cbf744e",
+      "afterDigest": "bb705025b379ebbc93e980c7deb9d77bd62e92798f9204d12db390be73895cb1",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 10024, rowsWritten 5, sqlStatements 4) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-photo-search-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "843f674702d871aec85b9ed5744f36c7aa7f02f205d153554a039b8619b371e2",
+      "afterDigest": "44f5b36f70eca75e39901f24da582710a70133fe58f70fbf848532d19c601903",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 161, rowsWritten 0, sqlStatements 4) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-photo-search-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "0c0a108d9a9c134566896240be0d8c05978b89eaf8692be53dc99dd612778f1b",
+      "afterDigest": "f2ad59fc8b72ba225919e72f0cfd83015eca004821a53ebdc75cd8f93fd18cd6",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 161, rowsWritten 0, sqlStatements 4) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-photo-replay",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "bd18ca40e14a97080439bccfcfccbbd96f682a6b342abe84cad042d8f69cedc8",
+      "afterDigest": "d5d9a87a22a9ef849c50a4b734e9a5ce3e9fe84285bf01357b1a3347a77fb423",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 2, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-photo-update",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "33c284d1e83a2516439efbcb571862490175db81d2e2114f39fc02e5ed1c35a8",
+      "afterDigest": "e8138bc56b175c40e2226d5667237c9b7569b0a4a3d103ef9dd47ea25af48f5a",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 7, rowsWritten 1, sqlStatements 3) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-rows-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "bab6a397fbd78b7057e8453b4a509017cdf2c26ee0b80fb4fd721ecdfc4fecf5",
+      "afterDigest": "b19022e125380282a193d14a82379c1408487074dd1998639b2efed1195c040c",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 120, rowsWritten 0, sqlStatements 2) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-rows-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "8de39c5ac49db5f04658ed877256dc441d637ab2c0f2dfdba0bd2451dbc1219f",
+      "afterDigest": "7f580a6cc724ec4c568d20ece91e0db0e8efd10aafec44348fb29716eee002ea",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 120, rowsWritten 0, sqlStatements 2) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-rows-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "e40ce5722a2befafc41da7e4a2356f44d2c80e5f8a339f6f9380308a755006c3",
+      "afterDigest": "18f97366cde919944715bab1d45119035f81838f428c5df6c8b091a9c1518e51",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 120, rowsWritten 0, sqlStatements 2) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-remediation-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "f963fdac95473eff142a129c10360d5b5c68aaccb8575b7a53e6705ca58f7891",
+      "afterDigest": "3e1344bed1f9525b69cb02493ef4990edc706eef34927409505271ed5ef2eed2",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 46, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-remediation-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "3a14e053ca3ab77af2ababb475ab546992444be644f370f3f049522a820f54ee",
+      "afterDigest": "05513eb5d782d19fa86b058430e6e6c6ae7bb701a3cae948bb62f75526305392",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 46, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-remediation-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "e2eaa00678957a2c3a9d63a2ea4f0b6768cfcdac7c0a0fceedca921fa9ab6e62",
+      "afterDigest": "ce84dc859303e4a37c6c0c4e19fe096c2e2ab7adb8d672acdcd2b4617a92e5ea",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 46, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-remediation-backlog-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "acf038d4687d775f3164b007a6366a55640cd5a06e8ec74779cdb90236e9affd",
+      "afterDigest": "82f27082253236257ddae2e989f929dda28365cefe0ed21c40d16157909c0d3f",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 37, rowsWritten 8, sqlStatements 18) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-remediation-backlog-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "cc1b10f2f7300c6374efd722f951782cde25ea5b84144d505193ccc0df9b7779",
+      "afterDigest": "ec1e20432eb7605e98043ae3aba77f3a627eafb1b10620ab043c2a2d3f43feaf",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 37, rowsWritten 8, sqlStatements 18) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-remediation-backlog-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "ef4405852f70334bba7958c608c07d76e62cc53de37982d38a8ac5bbe39b9b98",
+      "afterDigest": "27624c74581165a4544e6b4814dd28f1c4bc9bc8690974cb0c26cce82b844298",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 37, rowsWritten 8, sqlStatements 18) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-duplicates-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "a2cbf92b12d05b853f9340d2b1e0f576c2db553aca744b436ea4e496c893a1b5",
+      "afterDigest": "1f937c9e545dbb20ab6c2ae1c313066faf985ce7fc788777b67cb84700f2864a",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 32, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-duplicates-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "807b305e290ab128da267d7bd6ea2b118d68259575c558f7d70796802166b870",
+      "afterDigest": "2232d386408af8001de07b33b1bc9f1a504382f68b7a01e4a547d55f98adc5a7",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 32, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-duplicates-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "4da16cc7f4bf7fa4efd207a530cc09d9095cfe811fb58c0cbe89226affb68da7",
+      "afterDigest": "a0e737b365bdde7fd77bd009bbd0a77bbe63ee0240cd0e0e0e4d63a7bc0f2e15",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 32, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "candidate-publication-unchanged-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "452fda3a3b50d7906d61cc0be02389d7a364ab16885f917838cceeae75414530",
+      "afterDigest": "750bba7afe255ee6c88ba1d5c4ca1744cf0cdb0767d2139bcc2d31730b6350cd",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 411, rowsWritten 0, sqlStatements 2, d1Calls 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "candidate-publication-timestamps-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "36f27bc8d31fac9f7db43250a14b90186620a7856f23021ca946f27b74c62a13",
+      "afterDigest": "3307633911d5b254c1d23405b87a318621e55d05d2ad0c7dc27fec986afecc39",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 610, rowsWritten 250, sqlStatements 2, d1Calls 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "candidate-publication-few-changes-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "e07b0d567cda4e93744ad1cd820d4ccbd4f0ae91e2ed478526fc35c63c1b6961",
+      "afterDigest": "aec5e8498dc61645b7092c8240b760cc47231611c5e18b48e50ad7888926d1fc",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 416, rowsWritten 6, sqlStatements 2, d1Calls 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "candidate-publication-many-changes-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "85bc3f537adf362cbb9d0414172479d191a7e55db462be3b35f6faf39d67c013",
+      "afterDigest": "8f08ce0834d7b1a4742f71d5d4508ae3629a23ae46c64168b2310bc91c21dda1",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 1004, rowsWritten 446, sqlStatements 2, d1Calls 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "candidate-publication-unchanged-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "3f6e4733e712eddae5755b9501205e818a4f8e961b13a09bcd5fe65df312ec0b",
+      "afterDigest": "f8c03ab8a96161408df94bd128f18df0bce333c8e499f19c564cb11f4bb9a686",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 4110, rowsWritten 0, sqlStatements 20, d1Calls 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "candidate-publication-timestamps-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "c66c2dad1fde34e4967ba5697d19061fb249f088250ce0e2263181535b4da507",
+      "afterDigest": "e4b787d1011d714aa84e7e53933964b18c7ce3235a00825c8ff497cd5f8136a7",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 6100, rowsWritten 2500, sqlStatements 20, d1Calls 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "candidate-publication-few-changes-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "2c9d436d4a2e12f37c16c8e7e0a4209db855b31029966512e6023dcb8ac602b5",
+      "afterDigest": "dee7295a0f17edaafa761c4334a6cdb64877ffc0935bbaa2da93b7a76c3c4f5e",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 4160, rowsWritten 60, sqlStatements 20, d1Calls 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "candidate-publication-many-changes-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "8aed3e058fe1844cb6088df68e74145e45a0193fbfac58e5a3294d4c98e4e00d",
+      "afterDigest": "2e39635f32adfe45caf518cc110ead8a4a2b564d910c596d7bd1c407b783f154",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 10040, rowsWritten 4460, sqlStatements 20, d1Calls 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "candidate-publication-unchanged-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "89050f262a98ccc2997041022c03dce7a5a5a7a2f03e3f2710ba55fae891d9d9",
+      "afterDigest": "76c5af2c96cea0ee05783837d410304832fc755d1a092dfd305035b872f5c496",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 41100, rowsWritten 0, sqlStatements 200, d1Calls 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "candidate-publication-timestamps-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "7aa9f2f27a14c706c1d34b6deeddf982a7815ff47eb1101d8c47ae384f7f3d76",
+      "afterDigest": "a69b6379eb43bb0f0922a556111d67083f2127a19210f43b6d8e6866bea42343",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 61000, rowsWritten 25000, sqlStatements 200, d1Calls 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "candidate-publication-few-changes-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "a5f828580b76d1e9339df9b879a854fe2e5e0d041e39f1ea90da788ad7f85881",
+      "afterDigest": "d0be1e3a50be74bd3ac333c71ee72ebe877a9a79013bba3fff50be548ce9ce3d",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 41600, rowsWritten 600, sqlStatements 200, d1Calls 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "candidate-publication-many-changes-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "9d85ae1eb4d06e9879d0aa59de7eefead202c5913435b76727e179e575b9120a",
+      "afterDigest": "b309d9fc8b3cd99e1a8d814bae43c45cd93468411a232b979d247393c8775f4f",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 100400, rowsWritten 44600, sqlStatements 200, d1Calls 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-verification-claim-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "a03c27f2ccdff66b248c73208671b5b16dd638db03db446feabe97fa49f75644",
+      "afterDigest": "a5be18a4167dd87f29dc7415974e9110a72c0723c3d4263af83d8aa64c77b602",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 94, rowsWritten 5, sqlStatements 4) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-verification-claim-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "a229a015a74ae6120b141ddcfee2c25803b8bf9dcb0dfca90a8c856514134abf",
+      "afterDigest": "e9df11f5cf93f63206493584927198a409912982003de883b591659dd3264d81",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 94, rowsWritten 5, sqlStatements 4) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-verification-claim-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "9c66e4c10894d659c770ed6c61758c21662b80ce00b57bed45773f2a569a4cdc",
+      "afterDigest": "20ac3a333ca8254aa7f0751f4dc8c42ecc63c60b87dd296295f2a1b142f05bcf",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 94, rowsWritten 5, sqlStatements 4) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-interleaved-50",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "3f7b4e1f9eeeb3941676147f5cb1db8decb4a0d407049a69a2f34af0d8f8ee3a",
+      "afterDigest": "797985191a95822c0fe91a7460bca783d5883ada3e6007daa0667051edf45b6c",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 272, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-interleaved-200",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "e52b6410ff02a44e260f33c98445744acb049b350f717781e3aa9455cd8a6d0b",
+      "afterDigest": "9d0a25455a46ac4e1839f7bb0ab0249541fba4bfa713f92f4e9fcb7e41d46a0f",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 272, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-interleaved-800",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "ebdf6d2adf46ebd49d465d1b76d75002fa94e897540baa9eb41a902e4c64da11",
+      "afterDigest": "3d486d48327221c05ad10fe8b543a0efe43f7392e618054213ae9140c62e1c7d",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 272, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-dominant-50",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "0cf1a86e4caf57a030ab72ae2b8d0667daebaecd5ca628218ed77abd1bb9b994",
+      "afterDigest": "89c0a403f57c83574e60fafd27a1caff279f2f767da9664313ee2adb76c2b788",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 105, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-dominant-200",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "a76dc351880325f85bd1d88d6c8bff2f11561c46b078a512f0d0fe130a6cc109",
+      "afterDigest": "f36118d7995da092f91c0a7ac59de79e13edd815bb85b79d652954898c8bfaeb",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 105, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-dominant-800",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "2607355875d5882e28d04d3684d46370daf83133488404d3a1cb567e5cc38f62",
+      "afterDigest": "ef19c90169db850d85a31b977356f0505f89601de41350ce88c71d037fdd607a",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 105, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-backoff-50",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "7f755479316979d631adef0ba39473f208fdfc9c827c0392a0182721ede0b436",
+      "afterDigest": "c4e739d603c3115bd455adbdc8013738ebc9cf6116e20b0b8a5bf18f66dd2010",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 236, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-backoff-200",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "6a777307e1a8fdf80a79b8378267aa30bb81c317baed4e7598dc32b0bd22b4d3",
+      "afterDigest": "6adfdfa9f4377c5c160a6900dcbc6f5431255c39f98b5fcf15c2da29b21bc98e",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 236, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-backoff-800",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "4712b500c0acf9fe959bcf4128634d3775ed6cd1d90f1fa8064e0f538ed8715a",
+      "afterDigest": "23c71f88849a9ef02dd07c8c24bd95e028344644ab7385cbefef49dd8a65e727",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 236, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-spread-20",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "d65ff6cc99ff89405e1a8870960999b78bef40c6acc7854900f93d80655497cc",
+      "afterDigest": "8eb581653b74ab470ecc6e19976a010231c956b1fdeb4c089e1e20e1eb75abd4",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 338, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "catalog-verification-live-claim-spread-60",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "b6b875b7daa130c4925f679e7c79a485eaeea0b88c06e9abc41e2f717685778d",
+      "afterDigest": "5e34c46e23c356254a663afd100458beba6b32c9fc96fbe1c9e84779e0e0f998",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 938, rowsWritten 5, sqlStatements 5) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "inventory-recheck-confirmation-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "65d6a524e8eca55b91004183cbf9a8775eebb4cc96c6084402d07c396d9055bf",
+      "afterDigest": "ee5d39bf53b270b0311c03c3f3dc743023d737ae879ce1cce5b4f33cb3c0dd5f",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 2, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "inventory-recheck-never-attempted-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "efcf99c89487f541ad5f51f730092bc54bf3536b2274ecfb3b1aa78dc5175c89",
+      "afterDigest": "074902a1c7a512bfe20d9e6658ab49101cae63a0d02dde7920ec1bda1dd1faef",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 3, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "inventory-recheck-oldest-attempt-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "8c2ae490e8c9e066fb3e6b53ab828d6857b4d7ded7bbc902a6f86d338372b0d5",
+      "afterDigest": "82b3fb74e7b47ec8f2b2e48e4fdd6ee0ca2f4913faf84e9f58d1a746efba75d7",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 4, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "inventory-recheck-confirmation-5000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "851849ed552c0895b013fe42590e9fe7191c27d265b3bcb868d3c548a1501fdc",
+      "afterDigest": "ad6c7ba41b0b44475faf98658c23ae5aac0ef1136c30029dfc592d2f9baca100",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 2, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "inventory-recheck-never-attempted-5000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "7d63673b8c8adf6e9c37754114fb6efd748273000c1cfee1d097d2cc81ff76a6",
+      "afterDigest": "f061f118ef3f5478ab47a5f5470886cfd19e2413e5ef9909030b3c77ba14528a",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 3, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "inventory-recheck-oldest-attempt-5000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "1226dd87d203a35fc01f8ccc5b2ba7d5a28678e39258d2d27f5e6108793022f7",
+      "afterDigest": "14dd8b4991982b23740c515bcaba89e747daaa39004be1bde613759c0d7a693e",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 4, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "manufacturer-alias-fresh-isolate-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "6f8daa3f8548c7d414c57f22372be7347d5486338aaee7d13da9ade6ea8ae408",
+      "afterDigest": "f763cf7121403343a11a9ac3ba89dd3bcd185332dd41a08dffbbf422233f6de5",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 2, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "manufacturer-alias-fresh-isolate-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "19e7f81128fdc3459d2ff2c5092f8cdd8cee155b3bcd537f6ec308b8a95e9ea2",
+      "afterDigest": "07f71058615c51244bb330a86590898a32e7827c559a7d887db4da34d22cb1d2",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 2, rowsWritten 0, sqlStatements 1) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "manufacturer-alias-rebuild-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "69a9dbfa917bec6cd9a3cf27f3f0171fcb71bdfd8cbe1e5991afd36b0f905cfb",
+      "afterDigest": "e6305631ca7c9a0c45b9a384852ad639bbb3731ae1fcde213ffb3a61e04f1783",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 2957, rowsWritten 1, sqlStatements 3) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "retention-history-100",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "99e6cccb50487e3e81b35b8bd3a1b8c33cbc9edb1aba8d26a9d6a54daacd75ee",
+      "afterDigest": "b5f9e2218b8359119265a56e84ee6846a9c44968721523aa12b9a2befab09e85",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 2528, rowsWritten 500, sqlStatements 10) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "retention-history-1000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "c7d61a6d9a4457149cf734bf51d1223ae54819fe3917255408adcfe241c97b4b",
+      "afterDigest": "b31f03833cac81ca2954c91df5f1820c1c8a1c73e2e8bc22f733b214734a8963",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 2528, rowsWritten 500, sqlStatements 10) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "retention-history-10000",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "ad7a24638ebbc8cc4faf9152d5a3f4e570576f4af94f0127a3f24750d111b750",
+      "afterDigest": "b052b4a175360a38fd19740c705b001068aac5f5aa649c996444940b06050c94",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (rowsRead 2528, rowsWritten 500, sqlStatements 10) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "maintenance-continuation",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "1b4c5a6e02cff180ece08cfa90a70e95e2004b4c8fc79d35b925b19891540002",
+      "afterDigest": "8be54a282282a11d8dda1012bfb1b6af6ba0748d6c8765fd5fa811ea3a199838",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (d1Calls 49, sqlStatements 49) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "daily-schedule",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "3d549d93bef53a0b43e5592f66721286fe325801ba91aa5789d5cdb817f5241a",
+      "afterDigest": "1fce47f029699f9c16ed007f2fe80c7caf5f2657d34e3f8888cd395e03f448d2",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. This case (scheduledInvocations 337, crawlDispatches 48, plannedPages 1222) has exactly identical measured metrics against base b4b3f9ab; fixtures, application queries and absolute limits are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "cpu-dynamic-audio-parse",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "299dc2ad27b89c4e37f6e4a5de53ca5a69b100f8185be330419385dec1ec9913",
+      "afterDigest": "b1682eb9206cc306443c92005aa03a030c9973b7c416f3ade2915b3070a1c49f",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. Same-runner alternating median-of-three parser CPU: 184.957 us at base b4b3f9ab vs 241.333 us with the candidate (ratio 1.305, paired limit 1.783; relative 15.046 vs 19.309). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; its alternating rounds overlap (the candidate was faster in round 1, 161.862 vs 184.957 us, and the base alone ranged 128.737-196.906 us), so the median shift is runner noise within the existing paired allowance; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "cpu-dynamic-audio-normalize",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "a2ee34689afb13336651b2bed79c7236386386e6cf1ea89fba27135bb30e0eac",
+      "afterDigest": "a281e2db94789b5cedfcb9f7a29d850f369cf28202cfe4b90d0144fba3fa4761",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. Same-runner alternating median-of-three parser CPU: 783.444 us at base b4b3f9ab vs 866.971 us with the candidate (ratio 1.107, paired limit 1.752; relative 251.821 vs 212.134). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "cpu-dynamic-audio-discover",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "02b5a9b8ef1f291bfd3856d0b21a7331f428b38861803cd93c34feea1f553229",
+      "afterDigest": "38bafbdd68e0c43c7939f18edcc7aee7d128d22f162ef3b5415695b792729e27",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. Same-runner alternating median-of-three parser CPU: 4.795 us at base b4b3f9ab vs 4.417 us with the candidate (ratio 0.921, paired limit 2.674; relative 0.541 vs 0.532). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "cpu-hifido-parse",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "8ef5e25b005311da4b5a45ac8ba3806a57bb480ffe49958884f35f4e4a87d7d5",
+      "afterDigest": "94333789a10f5c7078407b6225b69eff3ee9228ea1fad77614419545693dc839",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. Same-runner alternating median-of-three parser CPU: 325.896 us at base b4b3f9ab vs 336.358 us with the candidate (ratio 1.032, paired limit 1.788; relative 13.126 vs 14.095). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "cpu-hifido-normalize",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "e4370ef8b4b4a7538253402943501970a4ecaf6b0775aefad2ba833003d1885b",
+      "afterDigest": "4cdce8a7ee37b14cacb4c259a678aa14c4a0cd751147bc7a26baff414e930748",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. Same-runner alternating median-of-three parser CPU: 1955.75 us at base b4b3f9ab vs 2189.87 us with the candidate (ratio 1.120, paired limit 1.752; relative 321.308 vs 351.302). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "cpu-rewire-parse",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "11c5c6e2213f1428133ef7c8ebf94944b0355291d328232e7cce10c118fe76ad",
+      "afterDigest": "8db1fbb4a2f8c2915ee864715924b4ffa2ae14a66d1ee7c23df5b2a1d669e49d",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. Same-runner alternating median-of-three parser CPU: 414.517 us at base b4b3f9ab vs 439.986 us with the candidate (ratio 1.061, paired limit 1.758; relative 64.11 vs 64.208). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "cpu-rewire-normalize",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "19fcd79fb69954b69532cc419d6735582b8688d0fd699615c9bcc19cc6b14c41",
+      "afterDigest": "84a8de89155cb8e39d023442518766cb007cc5041b7a7bba958018552c493d6c",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. Same-runner alternating median-of-three parser CPU: 4408.1 us at base b4b3f9ab vs 5192.667 us with the candidate (ratio 1.178, paired limit 1.751; relative 380.799 vs 414.328). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
+    },
+    {
+      "id": "cpu-rewire-discover",
+      "baseSha": "b4b3f9abfb409f64e6cf646bb76af848920f0f7c",
+      "beforeDigest": "e7f393d400bb1fd7bfb715f01ae59d5f5a85bf1ed2d025f643af3c000279544d",
+      "afterDigest": "892334fb92957250eb7604c2d98bc52d1dbdd3ceea15e03fdf46a3adb81b838f",
+      "reason": "Reviewed dependency update from PR #830: Node.js 22.23.2 -> 22.23.5 (bundled SQLite 3.54.1), Vite+ 1.5.1 -> 1.9.0 (Vitest 5.1.2), wrangler 4.171.0 with miniflare 5.20261201.0-beta and workerd 1.20261201.1, React 19.3.1 and Playwright 1.65.2 change the lockfile/runtime profile; the shared write-budget D1 helper also yields one event-loop turn before batch() to avoid a stale-socket EPIPE without changing statements. Same-runner alternating median-of-three parser CPU: 15.723 us at base b4b3f9ab vs 15.683 us with the candidate (ratio 0.997, paired limit 1.956; relative 2.429 vs 2.438). The benchmarked parser and normalizer sources, fixtures and absolute ceilings are unchanged; 95 of 96 deterministic samples keep identical metrics and only auction-catalog-replay moved, downward. This accepts the measured dependency profile only.",
+      "evidence": [
+        "https://github.com/apaapapapapa/HiFiScout/pull/830",
+        "https://github.com/apaapapapapa/HiFiScout/actions/runs/47548634785"
+      ]
     }
   ]
 }
