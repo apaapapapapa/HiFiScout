@@ -406,6 +406,8 @@ The migration backfills counters and facet membership atomically before installi
 The old `public_meta_aggregate` view stays available for the previous Worker's hourly refresh during
 rollout/rollback and as a differential verification oracle. Both versions read the same public
 singleton. Taxonomy changes must update the counter conditions and both aggregate definitions.
+Both definitions wrap each `results` subquery in `json()` (migration 0145): SQLite 3.54 no longer
+passes a scalar subquery's JSON subtype on, so an unwrapped array would be published as a string.
 Rollback deploys the previous Worker; it does not drop the source-maintained tables.
 
 ### Category storage and D1 measurement
