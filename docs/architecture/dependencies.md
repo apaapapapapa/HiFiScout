@@ -44,9 +44,9 @@ vp run docs:architecture
 2. `docs/public/generated/architecture.mmd` — a folder-depth-2 Mermaid flowchart suitable for GitHub/GitLab and other Mermaid-aware tooling.
 3. `docs/public/generated/architecture.html` — a browser-rendered view of that Mermaid source for the VitePress site.
 
-dependency-cruiser parses the TypeScript sources with its own pinned `typescript@6.0.2`, supplied through the `vp dlx --package` invocation in the `docs:architecture*` scripts. dependency-cruiser 18.1.0 does not yet accept the project's TypeScript 7 compiler, and without a compatible parser it can cruise zero modules rather than providing a useful graph.
+dependency-cruiser parses the TypeScript sources with its own TypeScript 6.0 parser, pinned in `package.json` `toolDependencies` and added as a `-p` package by `scripts/pinned-dlx.ts` in the `check:architecture` and `docs:architecture` scripts. dependency-cruiser 18 does not accept the project's TypeScript 7.0 compiler, and without a compatible parser it can cruise zero modules rather than providing a useful graph.
 
-The generated HTML loads a pinned Mermaid.js version only in the documentation browser page. Mermaid is not a Worker runtime dependency and does not enter the production bundle.
+The generated HTML loads the Mermaid.js version pinned in `toolDependencies` only in the documentation browser page. Mermaid is not a Worker runtime dependency and does not enter the production bundle.
 
 ## Source of truth
 

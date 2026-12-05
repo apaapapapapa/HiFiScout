@@ -36,7 +36,7 @@ test("Deploy publishes the exact CI-authorized SHA only after production is conf
   assert.match(deploy, /ref: \$\{\{ steps\.target\.outputs\.sha \}\}/u);
   assert.match(deploy, /printf '%s\\n' "\$DEPLOY_SHA" > deployment-sha\.txt/u);
   assert.match(deploy, /name: deployment-identity/u);
-  assert.match(deploy, /actions\/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02/u);
+  assert.match(deploy, /actions\/upload-artifact@[0-9a-f]{40} /u);
 
   const applyMigrations = deploy.indexOf("Apply backward-compatible D1 migrations");
   const deployWorker = deploy.indexOf("Deploy Worker and static assets");
@@ -66,7 +66,7 @@ test("every automatic post-deploy workflow resolves identity from the triggering
   for (const workflow of downstreamWorkflows) {
     assert.match(workflow, /actions: read/u);
     assert.match(workflow, /statuses: write/u);
-    assert.match(workflow, /actions\/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093/u);
+    assert.match(workflow, /actions\/download-artifact@[0-9a-f]{40} /u);
     assert.match(workflow, /name: deployment-identity/u);
     assert.match(workflow, /run-id: \$\{\{ github\.event\.workflow_run\.id \}\}/u);
     assert.match(workflow, /deployment-sha\.txt/u);

@@ -256,6 +256,7 @@
   "test/sync-date-format.test.ts": 10,
   "test/taxonomy-v3-reactivation-replay.test.ts": 110,
   "test/tereon.test.ts": 20,
+  "test/tool-dependencies.test.ts": 10,
   "test/u-audio.test.ts": 10,
   "test/unclassified-category-sentinel.test.ts": 10,
   "test/unclassified-persistence.test.ts": 40,

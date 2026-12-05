@@ -55,9 +55,9 @@ const STATE_SQL: Record<AdminCsvKind, string> = {
              'lifecycle_status', p.lifecycle_status) AS values_json,
            json_array(p.manufacturer_id, p.canonical_model, p.normalized_model, p.canonical_name,
              p.lifecycle_status, p.verification_status, p.updated_at,
-             (SELECT json_group_array(json_array(category_id, is_primary))
+             json((SELECT json_group_array(json_array(category_id, is_primary))
               FROM (SELECT category_id, is_primary FROM knowledge_catalog_product_categories
-                    WHERE product_id = p.id ORDER BY category_id))) AS revision,
+                    WHERE product_id = p.id ORDER BY category_id)))) AS revision,
            '' AS shop_key, '' AS source_id, 0 AS pending, '' AS projection_token,
            p.verification_status
     FROM knowledge_catalog_products p WHERE p.id = ?
@@ -330,13 +330,14 @@ function receiptStatement(
   const { original } = input.change;
   if (original.id === null) throw new Error("csv_import_update_requires_id");
   // Preserve removed alias/source evidence with the before-image, inside the atomic write.
+  // json() keeps each subquery array a JSON value; SQLite 3.54 would otherwise embed it as text.
   const before =
     original.kind === "catalog"
       ? `json_object('values', json(?),
-        'aliases', (SELECT json_group_array(json_object('alias', alias, 'normalized_alias',
-          normalized_alias, 'alias_type', alias_type)) FROM knowledge_catalog_aliases WHERE product_id = ?),
-        'sources', (SELECT json_group_array(json_object('source_type', source_type, 'source_url',
-          source_url, 'status', status)) FROM knowledge_catalog_sources WHERE product_id = ?))`
+        'aliases', json((SELECT json_group_array(json_object('alias', alias, 'normalized_alias',
+          normalized_alias, 'alias_type', alias_type)) FROM knowledge_catalog_aliases WHERE product_id = ?)),
+        'sources', json((SELECT json_group_array(json_object('source_type', source_type, 'source_url',
+          source_url, 'status', status)) FROM knowledge_catalog_sources WHERE product_id = ?)))`
       : "json_object('values', json(?))";
   const parameters: (string | number)[] = [
     input.operationId,

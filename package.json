@@ -23,11 +23,11 @@
     "test:migrations": "vp run check:migrations && vp exec tsx scripts/run-quiet.ts tsx scripts/verify-migration-upgrade.ts",
     "create-shop": "vp exec tsx scripts/create-shop.ts",
     "price-index:backfill": "vp exec tsx scripts/backfill-knowledge-catalog-price-index.ts",
-    "docs:api": "vp dlx -p typedoc-plugin-markdown@4.12.0 -p typedoc-vitepress-theme@1.1.3 -p typescript@6.0.2 typedoc@0.28.20",
-    "docs:openapi:check": "node --import tsx scripts/docs/generate-openapi.ts && REDOCLY_TELEMETRY=off REDOCLY_SUPPRESS_UPDATE_NOTICE=true vp dlx -p @redocly/cli@2.47.0 redocly lint --extends=minimal docs/public/generated/openapi.json",
-    "docs:openapi": "vp run docs:openapi:check && REDOCLY_TELEMETRY=off REDOCLY_SUPPRESS_UPDATE_NOTICE=true vp dlx -p @redocly/cli@2.47.0 redocly build-docs docs/public/generated/openapi.json --output docs/public/generated/openapi.html",
+    "docs:api": "node --import tsx scripts/pinned-dlx.ts -p typedoc-plugin-markdown -p typedoc-vitepress-theme -p typescript typedoc",
+    "docs:openapi:check": "node --import tsx scripts/docs/generate-openapi.ts && REDOCLY_TELEMETRY=off REDOCLY_SUPPRESS_UPDATE_NOTICE=true node --import tsx scripts/pinned-dlx.ts -p @redocly/cli redocly lint --extends=minimal docs/public/generated/openapi.json",
+    "docs:openapi": "vp run docs:openapi:check && REDOCLY_TELEMETRY=off REDOCLY_SUPPRESS_UPDATE_NOTICE=true node --import tsx scripts/pinned-dlx.ts -p @redocly/cli redocly build-docs docs/public/generated/openapi.json --output docs/public/generated/openapi.html",
     "docs:architecture:check": "vp run check:architecture",
-    "docs:architecture": "node --import tsx scripts/ensure-directories.ts docs/public/generated && vp dlx -p typescript@6.0.2 dependency-cruiser@18.1.0 src frontend --config .dependency-cruiser.json --ts-config tsconfig.json --output-type html --output-to docs/public/generated/dependencies.html && vp dlx -p typescript@6.0.2 dependency-cruiser@18.1.0 src frontend --config .dependency-cruiser.json --ts-config tsconfig.json --collapse 2 --output-type mermaid --output-to docs/public/generated/architecture.mmd && node --import tsx scripts/docs/render-mermaid-architecture.ts docs/public/generated/architecture.mmd docs/public/generated/architecture.html",
+    "docs:architecture": "node --import tsx scripts/ensure-directories.ts docs/public/generated && node --import tsx scripts/pinned-dlx.ts -p typescript dependency-cruiser src frontend --config .dependency-cruiser.json --ts-config tsconfig.json --output-type html --output-to docs/public/generated/dependencies.html && node --import tsx scripts/pinned-dlx.ts -p typescript dependency-cruiser src frontend --config .dependency-cruiser.json --ts-config tsconfig.json --collapse 2 --output-type mermaid --output-to docs/public/generated/architecture.mmd && node --import tsx scripts/docs/render-mermaid-architecture.ts docs/public/generated/architecture.mmd docs/public/generated/architecture.html",
     "docs:ai:stage": "node --import tsx scripts/docs/stage-ai-docs.ts",
     "docs:db": "bash scripts/docs/generate-db-docs.sh",
     "docs:generate": "vp run docs:api && vp run docs:openapi && vp run docs:architecture && vp run docs:ai:stage && vp run docs:db",
@@ -44,32 +44,38 @@
     "build:admin-worker": "vp exec wrangler deploy --dry-run --config wrangler.admin.jsonc --outdir dist/admin-worker",
     "build:lambda": "vp build --mode lambda",
     "check:no-js-source": "node --import tsx scripts/check-no-first-party-js.ts",
-    "check:architecture": "vp dlx -p typescript@6.0.2 dependency-cruiser@18.1.0 src frontend --config .dependency-cruiser.json --ts-config tsconfig.json --output-type err-long"
+    "check:architecture": "node --import tsx scripts/pinned-dlx.ts -p typescript dependency-cruiser src frontend --config .dependency-cruiser.json --ts-config tsconfig.json --output-type err-long"
   },
   "dependencies": {
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@cloudflare/playwright": "^1.3.0",
-    "@playwright/test": "^1.62.0",
-    "@types/aws-lambda": "^8.10.162",
-    "@types/node": "^22.20.1",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
-    "tsx": "^4.23.12",
+    "@cloudflare/playwright": "^1.4.0",
+    "@playwright/test": "^1.65.2",
+    "@types/aws-lambda": "^8.10.164",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vite-plus": "1.5.1",
+    "vite-plus": "1.9.0",
     "vitepress": "^1.6.4",
-    "wrangler": "^4.45.0"
+    "wrangler": "^4.171.0"
+  },
+  "toolDependencies": {
+    "@openai/codex": "0.174.0",
+    "@redocly/cli": "2.87.0",
+    "dependency-cruiser": "18.9.0",
+    "mermaid": "12.4.1",
+    "semantic-release": "25.0.9",
+    "typedoc": "0.28.20",
+    "typedoc-plugin-markdown": "4.14.1",
+    "typedoc-vitepress-theme": "1.1.4",
+    "typescript": "6.0.3"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.5.1",
-    "miniflare": {
-      "sharp": "0.35.5",
-      "undici": "7.30.1",
-      "ws": "8.23.1"
-    }
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
   },
   "release": {
     "branches": [
@@ -109,12 +115,12 @@
   "devEngines": {
     "packageManager": {
       "name": "npm",
-      "version": "12.0.2",
+      "version": "12.2.3",
       "onFail": "download"
     },
     "runtime": {
       "name": "node",
-      "version": "22.23.2",
+      "version": "22.23.5",
       "onFail": "download"
     }
   }

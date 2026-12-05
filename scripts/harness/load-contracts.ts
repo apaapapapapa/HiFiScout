@@ -283,6 +283,15 @@ export const LOAD_CONTRACTS: LoadContract[] = [
       "Manufacturer photos use primary-key lookups in the existing page query. Unrelated photo growth stays bounded; identical edits write zero; revision guards and atomic merges preserve concurrent work.",
   },
   {
+    id: "admin-csv-import",
+    sources: ["src/db/admin-csv-*"],
+    suites: ["test/admin-csv-d1-budget.test.ts", "test/admin-csv-import.test.ts"],
+    // The real-workerd suite asserts its read and write bounds itself; no sample is recorded.
+    samples: {},
+    reason:
+      "Admin CSV import applies each validated change atomically behind its row revision. On real workerd, duplicate checks stay bounded as the catalog grows from 100 to 10,000 products; unchanged, repeated, retried and bootstrap-reused edits and repeated category propagation write zero rows; a correction without related listings finishes in one request without cursor writes; and the revision guard keeps the winning edit and the removed evidence.",
+  },
+  {
     id: "catalog-hydration",
     sources: ["src/db/catalog-lookup-*"],
     suites: ["test/catalog-row-loader-budget.test.ts"],
