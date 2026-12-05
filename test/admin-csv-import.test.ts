@@ -507,7 +507,19 @@ test("catalog import edits identity in place, rejects duplicates and retires old
       "identity/name-only edits preserve secondary categories",
     );
     const receipt = sqlite.prepare("SELECT before_json FROM admin_csv_import_changes").get();
-    assert.match(String(receipt?.before_json), /wrong-alias/u);
+    const before = JSON.parse(String(receipt?.before_json)) as {
+      aliases: { alias: string }[];
+      sources: { source_url: string }[];
+    };
+    // The removed evidence stays JSON arrays, not array text, whatever the SQLite version.
+    assert.deepEqual(
+      before.aliases.map(({ alias }) => alias),
+      ["wrong-alias"],
+    );
+    assert.deepEqual(
+      before.sources.map(({ source_url }) => source_url),
+      ["https://example.test/old"],
+    );
     assert.equal(
       sqlite
         .prepare(

@@ -108,6 +108,8 @@ cases so removing a test cannot silently remove a requirement.
   one live job on each of 20 and 60 domains.
 - Manufacturer alias evidence: a fresh isolate with about 130 and 1,140 stored aliases (the clock
   and its snapshot row in one statement), and a load after an alias edit (a full scan stored once).
+- Admin CSV import: duplicate checks among 100, 1,000 and 10,000 catalog products, and zero writes
+  for unchanged, repeated and retried edits, asserted inside the real-workerd suite.
 - Listing replay: unchanged product/metadata/projection publication with zero physical writes.
 - Scheduling: every configured Cron firing over a whole UTC day, per-shop dispatch counts and
   the sum of configured initial-page ceilings, including disabled shops conservatively.
