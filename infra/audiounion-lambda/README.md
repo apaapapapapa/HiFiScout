@@ -107,6 +107,11 @@ The role ARN is not a secret, so it is stored as a GitHub Actions variable rathe
 
 The workflow path filter includes `index.ts`, `template.yaml`, and the workflow itself. It performs a code update, not a SAM/CloudFormation deployment: triggering it with a template change does not apply infrastructure/environment changes. Apply those through SAM/CloudFormation, and then run the code deployment to install the built signed bundle.
 
+The relay's Node.js runtime is the template's `Runtime:` value, independent of the repository's
+`devEngines` Node.js. `vp run build:lambda` compiles for that runtime, so the template must name the
+runtime the function actually runs. To move to a newer runtime, apply it to the function through
+SAM/CloudFormation first, then change the template so the next code deployment builds for it.
+
 ## Configure HiFiScout
 
 The deployment workflow synchronizes the Lambda Function URL and relay token into these Cloudflare Worker secrets:

@@ -49,12 +49,6 @@
       "matchDepTypes": ["toolDependencies"],
       "matchPackageNames": ["typescript"],
       "allowedVersions": "6.0.x"
-    },
-    {
-      "description": "semantic-release 26 requires Node.js 26.13 or later; the release job runs on the devEngines Node.js 22 runtime",
-      "matchDepTypes": ["toolDependencies"],
-      "matchPackageNames": ["semantic-release"],
-      "allowedVersions": "<26"
     }
   ]
 }
