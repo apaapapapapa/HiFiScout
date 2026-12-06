@@ -9,6 +9,7 @@ on:
       - "migrations/0035_correct_ai_audited_product_data.sql"
       - "scripts/apply-approved-category-audit.ts"
       - "scripts/apply-manual-category-authority.ts"
+      - "scripts/lib/d1-rest-database.ts"
       - ".github/workflows/apply-approved-category-audit.yml"
   workflow_dispatch:
 
