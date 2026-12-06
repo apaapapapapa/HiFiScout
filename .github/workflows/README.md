@@ -230,6 +230,10 @@ additional join-order rewrite was needed there.
   operator-confirmed listing corrections, such as retiring AudioUnion's legacy detail listings.
 - `resolver-replay-drain.yml` — bounded resolver replay maintenance.
 
+The approved category audit also runs when its shared D1 REST adapter changes. That adapter
+renders both anonymous (`?`) and numbered (`?NNN`) bindings before sending SQL, preserving SQLite's
+slot reuse and numbering while leaving markers inside literals, identifiers and comments untouched.
+
 These workflows are intentionally separate from deployment and post-deploy verification because they can mutate or exhaustively inspect production data.
 
 Manual category authority requires a confirmed `deployment-identity` before resolving D1 or running

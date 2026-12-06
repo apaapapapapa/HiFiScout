@@ -57,7 +57,7 @@ function sqlLiteral(value: BoundValue): string {
 
 function renderBoundSql(sql: string, values: readonly BoundValue[]): string {
   let output = "";
-  let valueIndex = 0;
+  let parameterCount = 0;
   let state: "normal" | "single" | "double" | "backtick" | "bracket" | "line" | "block" = "normal";
 
   for (let index = 0; index < sql.length; index += 1) {
@@ -147,20 +147,29 @@ function renderBoundSql(sql: string, values: readonly BoundValue[]): string {
       continue;
     }
     if (current === "?") {
-      const value = values[valueIndex];
-      if (valueIndex >= values.length || value === undefined) {
+      let end = index + 1;
+      while (end < sql.length && sql[end]! >= "0" && sql[end]! <= "9") end += 1;
+      // SQLite's ?NNN reuses that one-based slot; a bare ? allocates after the highest slot.
+      const parameterIndex =
+        end > index + 1 ? Number(sql.slice(index + 1, end)) : parameterCount + 1;
+      if (!Number.isSafeInteger(parameterIndex) || parameterIndex < 1) {
+        throw new Error("D1 REST adapter received an invalid SQL parameter index");
+      }
+      const value = values[parameterIndex - 1];
+      if (parameterIndex > values.length || value === undefined) {
         throw new Error("D1 REST adapter received fewer bind values than SQL placeholders");
       }
       output += sqlLiteral(value);
-      valueIndex += 1;
+      parameterCount = Math.max(parameterCount, parameterIndex);
+      index = end - 1;
       continue;
     }
     output += current;
   }
 
-  if (valueIndex !== values.length) {
+  if (parameterCount !== values.length) {
     throw new Error(
-      `D1 REST adapter bind count mismatch: SQL used ${valueIndex}, received ${values.length}`,
+      `D1 REST adapter bind count mismatch: SQL used ${parameterCount}, received ${values.length}`,
     );
   }
   return output;
