@@ -8,3 +8,11 @@ a3ed43c2b96040840db367879a59b6f1da523467:src/catalog/verified-model-facets.ts:ge
 a3ed43c2b96040840db367879a59b6f1da523467:src/catalog/verified-model-facets.ts:generic-api-key:64
 # Historical public KOJO replay operation label; no longer used by the migration.
 70c61061536ff14ee6e784f285720a1aee386d38:migrations/0126_kojo_manufacturer_aliases.sql:generic-api-key:44
+# Unmerged-branch copies found by the scheduled all-ref scan. The same public DO record name
+# "phase2_crawl_execution" ignored above, at another line.
+ce8adfe28accec0fd7d347123d537bcd09b571c7:src/crawler/crawl-scheduler-do.ts:generic-api-key:26
+# The dummy test bearer token "0123456789abcdef0123456789abcdef" ignored above, in the retired
+# JavaScript Lambda test.
+51c1f7ab44464614947cea0d4ea808681e1238e0:test/audiounion-lambda.test.js:generic-api-key:8
+28627cef7647108b9627f4fb61087a3b58a2e60f:test/audiounion-lambda.test.js:generic-api-key:6
+03df3394d60df0f5997a7faa36d1377259dfed85:test/audiounion-lambda.test.js:generic-api-key:6
