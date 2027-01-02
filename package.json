@@ -66,7 +66,7 @@
   "toolDependencies": {
     "@openai/codex": "0.174.0",
     "@redocly/cli": "2.87.0",
-    "dependency-cruiser": "18.9.0",
+    "dependency-cruiser": "18.9.1",
     "mermaid": "12.4.1",
     "semantic-release": "26.0.1",
     "typedoc": "0.28.20",
