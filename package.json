@@ -68,7 +68,7 @@
     "@redocly/cli": "2.87.0",
     "dependency-cruiser": "18.9.0",
     "mermaid": "12.4.1",
-    "semantic-release": "26.0.1",
+    "semantic-release": "26.0.3",
     "typedoc": "0.28.20",
     "typedoc-plugin-markdown": "4.14.1",
     "typedoc-vitepress-theme": "1.1.4",
