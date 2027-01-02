@@ -64,7 +64,7 @@
     "wrangler": "^4.171.0"
   },
   "toolDependencies": {
-    "@openai/codex": "0.174.0",
+    "@openai/codex": "0.180.0",
     "@redocly/cli": "2.87.0",
     "dependency-cruiser": "18.9.0",
     "mermaid": "12.4.1",
